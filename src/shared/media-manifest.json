@@ -1,0 +1,237 @@
+{
+  "margherita-oven-mouth": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(24,8,8)",
+    "from": "site-hero-image.jpg{}"
+  },
+  "brixton-front-day": {
+    "w": 1600,
+    "h": 1200,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(216,216,216)",
+    "from": "site-01.jpg{}"
+  },
+  "brixton-front-evening": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(136,120,104)",
+    "from": "site-02.jpg{}"
+  },
+  "brixton-front-diners": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(104,104,104)",
+    "from": "site-04.jpg{}"
+  },
+  "brixton-arcade-tables": {
+    "w": 900,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960
+    ],
+    "tone": "rgb(216,216,200)",
+    "from": "site-12.jpg{}"
+  },
+  "margherita-market-table": {
+    "w": 1581,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(104,72,56)",
+    "from": "site-03-Bh6_xn1.jpg{}"
+  },
+  "aubergine-pizza-spritz": {
+    "w": 1511,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(216,200,168)",
+    "from": "site-06.jpg{}"
+  },
+  "sausage-mushroom-pizza-overhead": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(216,184,152)",
+    "from": "site-08.jpg{}"
+  },
+  "pizza-round": {
+    "w": 1147,
+    "h": 1147,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(216,184,152)",
+    "from": "site-08.jpg{\"crop\":[0.025,0.128,0.956,0.717]}"
+  },
+  "pepperoni-pizza-overhead": {
+    "w": 1200,
+    "h": 1600,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "site-09.jpg{}"
+  },
+  "croydon-unit-38": {
+    "w": 3024,
+    "h": 4032,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(8,24,40)",
+    "from": "site-01-new.jpg{}"
+  },
+  "croydon-pizza-in-the-hall": {
+    "w": 3024,
+    "h": 4032,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(248,248,248)",
+    "from": "site-02-new.jpg{}"
+  },
+  "fatjon-stretching-dough": {
+    "w": 1242,
+    "h": 881,
+    "widths": [
+      360,
+      720,
+      960,
+      1440
+    ],
+    "tone": "rgb(88,72,56)",
+    "from": "site-chef-fatjon.jpg{}"
+  },
+  "studio-margherita": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778328-nuvola-pizza-margherita.jpg{}"
+  },
+  "studio-pepperoni": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778379-nuvola-pizza-pepe.jpg{}"
+  },
+  "studio-mushroom-truffle": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778367-nuvola-pizza-mushroom.jpg{}"
+  },
+  "studio-aubergine": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778353-nuvola-pizza-aubergine.jpg{}"
+  },
+  "studio-ham-mushroom": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778311-nuvola-pizza-ham.jpg{}"
+  },
+  "studio-nduja-pesto": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778398-nuvola-pizza-nduja.jpg{}"
+  },
+  "studio-artichoke-olives": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778410-nuvola-pizza-arti.jpg{}"
+  },
+  "studio-selection": {
+    "w": 550,
+    "h": 440,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "boxpark-1767778430-nuvola-pizza-selection.jpg{}"
+  }
+}

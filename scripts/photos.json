@@ -1,0 +1,23 @@
+[
+  ["site-hero-image.jpg", "margherita-oven-mouth"],
+  ["site-01.jpg", "brixton-front-day"],
+  ["site-02.jpg", "brixton-front-evening"],
+  ["site-04.jpg", "brixton-front-diners"],
+  ["site-12.jpg", "brixton-arcade-tables"],
+  ["site-03-Bh6_xn1.jpg", "margherita-market-table"],
+  ["site-06.jpg", "aubergine-pizza-spritz"],
+  ["site-08.jpg", "sausage-mushroom-pizza-overhead"],
+  ["site-08.jpg", "pizza-round", { "crop": [0.025, 0.128, 0.956, 0.717] }],
+  ["site-09.jpg", "pepperoni-pizza-overhead"],
+  ["site-01-new.jpg", "croydon-unit-38"],
+  ["site-02-new.jpg", "croydon-pizza-in-the-hall"],
+  ["site-chef-fatjon.jpg", "fatjon-stretching-dough"],
+  ["boxpark-1767778328-nuvola-pizza-margherita.jpg", "studio-margherita"],
+  ["boxpark-1767778379-nuvola-pizza-pepe.jpg", "studio-pepperoni"],
+  ["boxpark-1767778367-nuvola-pizza-mushroom.jpg", "studio-mushroom-truffle"],
+  ["boxpark-1767778353-nuvola-pizza-aubergine.jpg", "studio-aubergine"],
+  ["boxpark-1767778311-nuvola-pizza-ham.jpg", "studio-ham-mushroom"],
+  ["boxpark-1767778398-nuvola-pizza-nduja.jpg", "studio-nduja-pesto"],
+  ["boxpark-1767778410-nuvola-pizza-arti.jpg", "studio-artichoke-olives"],
+  ["boxpark-1767778430-nuvola-pizza-selection.jpg", "studio-selection"]
+]

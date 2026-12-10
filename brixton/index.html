@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB" data-site="brixton">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--meta-->
+    <title>Nuvola Brixton · Biga pizza on Market Row, Brixton Village</title>
+    <meta name="description" content="Wood-fired Neapolitan pizza on a sixty-hour biga dough at 4 Market Row, Brixton Village." />
+    <meta name="robots" content="noindex" />
+    <!--/meta-->
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="format-detection" content="telephone=no" />
+    <script>
+      // the page is drawn before any script runs; this only marks that scripts work
+      document.documentElement.classList.add('js')
+    </script>
+    <noscript>
+      <!-- without JavaScript nothing animates in, so show it all -->
+      <style>
+        [style*='opacity:0'],
+        [style*='opacity: 0'] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <noscript>
+      <p class="noscript">Nuvola Brixton · 4 Market Row, Brixton Village, London SW9 8LD · 07928 527509</p>
+    </noscript>
+    <script type="module" src="/src/brixton/main.tsx"></script>
+    <script>
+(() => {
+  try {
+    if (location.hash === '#me') localStorage.setItem('me', '1');
+    if (localStorage.getItem('me') || sessionStorage.getItem('pinged')) return;
+    sessionStorage.setItem('pinged', '1');
+  } catch (e) {}
+  const v = new URLSearchParams(location.search).get('v') || 'untagged';
+  fetch('https://ntfy.sh/YOUR-NTFY-TOPIC', {
+    method: 'POST', body: `${v} opened ${location.pathname}`, keepalive: true
+  }).catch(() => {});
+})();
+</script>
+  </body>
+</html>

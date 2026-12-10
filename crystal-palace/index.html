@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB" data-site="crystal-palace">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--meta-->
+    <title>Nuvola Crystal Palace · Biga pizza in SE19</title>
+    <meta name="description" content="Wood-fired Neapolitan pizza on a sixty-hour biga dough in Crystal Palace." />
+    <meta name="robots" content="noindex" />
+    <!--/meta-->
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="format-detection" content="telephone=no" />
+    <script>
+      // the page is drawn before any script runs; this only marks that scripts work
+      document.documentElement.classList.add('js')
+    </script>
+    <noscript>
+      <!-- without JavaScript nothing animates in, so show it all -->
+      <style>
+        [style*='opacity:0'],
+        [style*='opacity: 0'] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <noscript>
+      <p class="noscript">Nuvola Crystal Palace</p>
+    </noscript>
+    <script type="module" src="/src/crystal-palace/main.tsx"></script>
+    <script>
+(() => {
+  try {
+    if (location.hash === '#me') localStorage.setItem('me', '1');
+    if (localStorage.getItem('me') || sessionStorage.getItem('pinged')) return;
+    sessionStorage.setItem('pinged', '1');
+  } catch (e) {}
+  const v = new URLSearchParams(location.search).get('v') || 'untagged';
+  fetch('https://ntfy.sh/YOUR-NTFY-TOPIC', {
+    method: 'POST', body: `${v} opened ${location.pathname}`, keepalive: true
+  }).catch(() => {});
+})();
+</script>
+  </body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB" data-site="croydon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!--meta-->
+    <title>Nuvola Croydon · Biga pizza at Boxpark Croydon</title>
+    <meta name="description" content="Wood-fired Neapolitan pizza on a sixty-hour biga dough at Unit 38, Boxpark Croydon." />
+    <meta name="robots" content="noindex" />
+    <!--/meta-->
+    <meta name="theme-color" content="#0b0c0f" />
+    <meta name="format-detection" content="telephone=no" />
+    <script>
+      // the page is drawn before any script runs; this only marks that scripts work
+      document.documentElement.classList.add('js')
+    </script>
+    <noscript>
+      <!-- without JavaScript nothing animates in, so show it all -->
+      <style>
+        [style*='opacity:0'],
+        [style*='opacity: 0'] {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <noscript>
+      <p class="noscript">Nuvola Croydon · Unit 38, Boxpark Croydon, 99 George Street, Croydon CR0 1LD · 07521 571354</p>
+    </noscript>
+    <script type="module" src="/src/croydon/main.tsx"></script>
+    <script>
+(() => {
+  try {
+    if (location.hash === '#me') localStorage.setItem('me', '1');
+    if (localStorage.getItem('me') || sessionStorage.getItem('pinged')) return;
+    sessionStorage.setItem('pinged', '1');
+  } catch (e) {}
+  const v = new URLSearchParams(location.search).get('v') || 'untagged';
+  fetch('https://ntfy.sh/YOUR-NTFY-TOPIC', {
+    method: 'POST', body: `${v} opened ${location.pathname}`, keepalive: true
+  }).catch(() => {});
+})();
+</script>
+  </body>
+</html>

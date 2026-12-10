@@ -1,0 +1,705 @@
+{
+  "id": "crystal-palace",
+  "name": "Crystal Palace",
+  "short": "Crystal Palace",
+  "fascia": "Biga pizza",
+  "kind": "The new one",
+  "door": "Draft.",
+  "intro": "Draft.",
+  "address": {
+    "street": "4 Market Row, Brixton Village",
+    "locality": "London",
+    "postcode": "SW9 8LD",
+    "line": "4 Market Row, Brixton Village, SW9 8LD",
+    "where": "In the covered market"
+  },
+  "geo": {
+    "lat": 51.4611,
+    "lng": -0.1148
+  },
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Nuvola+Pizza%2C+4+Market+Row%2C+London+SW9+8LD&query_place_id=ChIJRaAWY1cFdkgRQG9_VmA13Ow",
+  "directions": [
+    "Market Row is the covered arcade between Atlantic Road, Coldharbour Lane and Electric Lane.",
+    "Brixton station (Victoria line and National Rail) is a few minutes’ walk."
+  ],
+  "phone": "07928 527509",
+  "hours": {
+    "Monday": null,
+    "Tuesday": [
+      "12:00",
+      "22:00"
+    ],
+    "Wednesday": [
+      "17:00",
+      "22:00"
+    ],
+    "Thursday": [
+      "17:00",
+      "22:00"
+    ],
+    "Friday": [
+      "12:00",
+      "22:00"
+    ],
+    "Saturday": [
+      "12:00",
+      "22:00"
+    ],
+    "Sunday": [
+      "12:00",
+      "21:00"
+    ]
+  },
+  "exceptions": [],
+  "actions": {
+    "primary": {
+      "label": "Book a table",
+      "short": "Book",
+      "via": "OpenTable",
+      "href": "https://www.opentable.co.uk/r/nuvola-reservations-london?restref=426282&lang=en-GB&ot_source=Restaurant%20website"
+    },
+    "secondary": {
+      "label": "Order delivery",
+      "short": "Order",
+      "via": "Just Eat",
+      "href": "https://www.just-eat.co.uk/restaurants-nuvola---brixton-nine-elms/menu"
+    }
+  },
+  "board": {
+    "tables": true,
+    "book": "On OpenTable",
+    "order": false,
+    "delivery": true,
+    "bar": true,
+    "tuesday": true,
+    "unlimited": true,
+    "dogs": true
+  },
+  "features": [
+    "Dogs welcome",
+    "Tables outside, under the arcade roof",
+    "Gluten-free base",
+    "Vegan pizzas"
+  ],
+  "rating": {
+    "score": "4.9",
+    "count": 462,
+    "checked": "2026-10-18",
+    "url": "https://www.google.com/maps/search/?api=1&query=Nuvola+Pizza%2C+4+Market+Row%2C+London+SW9+8LD&query_place_id=ChIJRaAWY1cFdkgRQG9_VmA13Ow"
+  },
+  "reviews": [
+    {
+      "text": "Very good pizza. One of the best we had in Brixton",
+      "author": "Jac L",
+      "source": "Google"
+    },
+    {
+      "text": "Made to order and more value for money than any pizza I’ve ordered in South London…",
+      "author": "Supriya Iyer",
+      "source": "Google"
+    }
+  ],
+  "offers": [],
+  "menu": {
+    "intro": "The sit-down menu at Market Row.",
+    "note": "A gluten-free base is £3 extra. Tell us about allergies when you order.",
+    "menus": [
+      {
+        "id": "food",
+        "title": "Food",
+        "sections": [
+          {
+            "id": "pizza",
+            "title": "Pizza",
+            "items": [
+              {
+                "name": "Margherita",
+                "description": "Tomato sauce, Fior di Latte Mozzarella, Basil & Olive Oil",
+                "price": "9.95",
+                "photo": "studio-margherita"
+              },
+              {
+                "name": "Pepperoni & Hot Honey",
+                "description": "Tomato sauce, Fior di Latte Mozzarella, Pepperoni, Basil & Olive Oil, and a touch of Honey",
+                "price": "12.50",
+                "photo": "studio-pepperoni"
+              },
+              {
+                "name": "Mushroom & Truffle",
+                "description": "Fior di Latte Mozzarella, Mushrooms, Parmesan & Truffle Oil",
+                "price": "11.50",
+                "photo": "studio-mushroom-truffle"
+              },
+              {
+                "name": "Sausage & Friarielli Pesto",
+                "description": "Friarielli pesto base (broccoli rabe), Fior di Latte Mozzarella, Pork Sausage, Parmesan & Olive Oil",
+                "price": "13.50",
+                "signature": "Our own take: the friarielli is blitzed into a pesto, so every bite carries greens and sausage."
+              },
+              {
+                "name": "Parma Ham & Rocket",
+                "description": "Fior di Latte Mozzarella (white base), datterini cherry tomato, Parma Ham, Rocket & Parmesan",
+                "price": "13.95"
+              },
+              {
+                "name": "Artichoke & Olives",
+                "description": "Tomato sauce, Fior di Latte Mozzarella, Artichoke, Black Olives, Olive Oil, Oregano",
+                "price": "11.95",
+                "photo": "studio-artichoke-olives"
+              },
+              {
+                "name": "Nduja & Pesto",
+                "description": "Tomato sauce, Fior di Latte Mozzarella, Nduja, Pesto, Olive Oil",
+                "price": "12.95",
+                "photo": "studio-nduja-pesto"
+              },
+              {
+                "name": "Spicy Salame & Jalapeño",
+                "description": "Tomato sauce, Fior di Latte Mozzarella, Spicy Salami, Jalapeño, Red Onion, Olive Oil",
+                "price": "12.50"
+              },
+              {
+                "name": "Aubergine",
+                "description": "Tomato sauce, Fior di Latte Mozzarella, Grilled Aubergine, Salted Ricotta, Basil & Olive Oil",
+                "price": "10.95",
+                "photo": "studio-aubergine"
+              },
+              {
+                "name": "Ham & Mushroom",
+                "description": "Tomato sauce, Fior di Latte Mozzarella, Mushrooms, Ham, Basil & Olive Oil",
+                "price": "11.95",
+                "photo": "studio-ham-mushroom"
+              }
+            ]
+          },
+          {
+            "id": "starters",
+            "title": "Starters",
+            "items": [
+              {
+                "name": "Nocellara Olives",
+                "description": "Sicilian olives (GF & VG)",
+                "price": "3.50"
+              },
+              {
+                "name": "Stuffed Olives Ascolane",
+                "description": "Olives stuffed with beef, pork and rolled in breadcrumbs",
+                "price": "6.50"
+              },
+              {
+                "name": "Cheese Garlic Bread",
+                "description": "Fior di Latte Mozzarella, Garlic Oil, Rosemary",
+                "price": "7.00"
+              },
+              {
+                "name": "Anchovies Cheese Garlic Bread",
+                "description": "Fior di Latte Mozzarella, Anchovies, Rosemary & Garlic Oil",
+                "price": "8.00"
+              },
+              {
+                "name": "Parmesan & Truffle Fries",
+                "description": "Fries, Cheese and Truffle Oil",
+                "price": "5.00"
+              },
+              {
+                "name": "Arancini Mushrooms & Gorgonzola",
+                "description": "With Truffle Oil and Parmesan",
+                "price": "7.00"
+              },
+              {
+                "name": "Fried Mozzarella & Hot Honey",
+                "description": "Spicy Honey",
+                "price": "6.50"
+              },
+              {
+                "name": "Mac and Cheese Cubes",
+                "description": "Carbonara Cubes or Cacio e Pepe Cheese",
+                "price": "7.50"
+              },
+              {
+                "name": "Fried Artichoke",
+                "description": "Fried Artichoke with Rosemary Aioli",
+                "price": "9.00"
+              }
+            ]
+          },
+          {
+            "id": "insalate",
+            "title": "Insalate",
+            "items": [
+              {
+                "name": "Rocket & Cherry Tomato",
+                "description": "Rocket, cherry tomato, Grana Padano, Balsamic Vinegar",
+                "price": "5.00"
+              },
+              {
+                "name": "Rocket & Ricotta Salted",
+                "description": "Rocket, Artichoke, Pickled red onion & Ricotta salted",
+                "price": "6.00"
+              },
+              {
+                "name": "Burrata & Parma Ham",
+                "description": "Burrata, Parma ham, olive oil",
+                "price": "9.00"
+              },
+              {
+                "name": "Burrata & Datterini",
+                "description": "Burrata, Datterini cherry tomato & Pesto",
+                "price": "8.00"
+              }
+            ]
+          },
+          {
+            "id": "dessert",
+            "title": "Dessert",
+            "items": [
+              {
+                "name": "Homemade Tiramisu",
+                "price": "7.00"
+              },
+              {
+                "name": "Hackney Gelato Ice-Cream",
+                "description": "Pistachio, Dark Chocolate, Vanilla, Raspberry",
+                "price": "3.50"
+              },
+              {
+                "name": "Pizza Sorriso Nutella/Pistachio",
+                "description": "Closed pizza filled with Nutella/pistachio cream",
+                "price": "9.00"
+              }
+            ]
+          },
+          {
+            "id": "extras",
+            "title": "Extra toppings",
+            "items": [
+              {
+                "name": "Gluten-free",
+                "price": "3.00"
+              },
+              {
+                "name": "Burrata",
+                "price": "3.50"
+              },
+              {
+                "name": "Anchovies",
+                "price": "2.00"
+              },
+              {
+                "name": "Pesto Ham",
+                "price": "2.00"
+              },
+              {
+                "name": "Parma Ham",
+                "price": "2.00"
+              },
+              {
+                "name": "Sausage",
+                "price": "2.00"
+              },
+              {
+                "name": "Artichokes",
+                "price": "2.00"
+              },
+              {
+                "name": "Spicy Salame",
+                "price": "2.00"
+              },
+              {
+                "name": "Nduja",
+                "price": "2.00"
+              },
+              {
+                "name": "Pepperoni",
+                "price": "2.00"
+              },
+              {
+                "name": "Pesto",
+                "price": "2.00"
+              },
+              {
+                "name": "Friarielli",
+                "price": "1.50"
+              },
+              {
+                "name": "Aubergine",
+                "price": "1.50"
+              },
+              {
+                "name": "Truffle Oil",
+                "price": "1.50"
+              },
+              {
+                "name": "Mozzarella",
+                "price": "1.50"
+              },
+              {
+                "name": "Olives",
+                "price": "1.00"
+              },
+              {
+                "name": "Rocket",
+                "price": "1.00"
+              },
+              {
+                "name": "Mushroom",
+                "price": "1.00"
+              },
+              {
+                "name": "Red Onion",
+                "price": "1.00"
+              },
+              {
+                "name": "Jalapeño",
+                "price": "1.00"
+              }
+            ],
+            "compact": true
+          },
+          {
+            "id": "dips",
+            "title": "Dips",
+            "compact": true,
+            "items": [
+              {
+                "name": "Rosemary Aioli Dip",
+                "price": "1.80"
+              },
+              {
+                "name": "Spicy Dip",
+                "price": "1.80"
+              },
+              {
+                "name": "Pesto Dip",
+                "price": "1.80"
+              },
+              {
+                "name": "Truffle Mayo Dip",
+                "price": "1.80"
+              },
+              {
+                "name": "Hot Honey Dip",
+                "price": "1.80"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "drinks",
+        "title": "Drinks",
+        "sections": [
+          {
+            "id": "cocktails",
+            "title": "Cocktails",
+            "items": [
+              {
+                "name": "Aperol Spritz",
+                "description": "Aperol, soda, Prosecco",
+                "price": "9.00"
+              },
+              {
+                "name": "Hugo Spritz",
+                "description": "Gin, elderflower cordial, lime juice, Prosecco, soda",
+                "price": "10.00"
+              },
+              {
+                "name": "Limoncello Spritz",
+                "description": "Prosecco, limoncello, soda",
+                "price": "9.50"
+              },
+              {
+                "name": "Campari Spritz",
+                "description": "Campari, soda, Prosecco",
+                "price": "9.50"
+              },
+              {
+                "name": "Negroni",
+                "description": "Red vermouth, Campari, gin",
+                "price": "9.00"
+              },
+              {
+                "name": "Paloma",
+                "description": "Tequila, lime juice, top with grapefruit soda",
+                "price": "10.00"
+              },
+              {
+                "name": "Margarita",
+                "description": "Tequila, Cointreau, lime juice & chillis",
+                "price": "9.50"
+              },
+              {
+                "name": "Mojito",
+                "description": "Mint, white rum, simple syrup, lime juice, soda",
+                "price": "9.50"
+              }
+            ]
+          },
+          {
+            "id": "beer",
+            "title": "Beer",
+            "items": [
+              {
+                "name": "Peroni Nastro Azzurro",
+                "price": "4.50"
+              },
+              {
+                "name": "Peroni Red",
+                "price": "4.25"
+              },
+              {
+                "name": "Brixton Pale Ale",
+                "price": "4.90"
+              },
+              {
+                "name": "Brixton Session IPA",
+                "price": "4.90"
+              },
+              {
+                "name": "Lucky Saint",
+                "description": "Alcohol free",
+                "price": "4.90"
+              }
+            ]
+          },
+          {
+            "id": "white",
+            "title": "White wines",
+            "sizes": [
+              "175ml",
+              "250ml",
+              "Bottle"
+            ],
+            "items": [
+              {
+                "name": "Pinot Grigio",
+                "description": "Fresh and fruity with notes of apple and pear",
+                "price": "7.50 / 9.50 / 28.00"
+              },
+              {
+                "name": "Vermentino",
+                "description": "Zesty with citrus notes and a mineral finish",
+                "price": "7.90 / 9.90 / 30.00"
+              },
+              {
+                "name": "Gavi DOCG",
+                "description": "Elegant with white peach and almond nuances",
+                "price": "8.90 / 10.90 / 33.00"
+              }
+            ]
+          },
+          {
+            "id": "rose",
+            "title": "Rosé wines",
+            "sizes": [
+              "175ml",
+              "250ml",
+              "Bottle"
+            ],
+            "items": [
+              {
+                "name": "Zensa Rosato IGP",
+                "description": "Fresh and fruity with strawberry and pomegranate notes",
+                "price": "7.80 / 9.80 / 28.00"
+              }
+            ]
+          },
+          {
+            "id": "red",
+            "title": "Red wines",
+            "sizes": [
+              "175ml",
+              "250ml",
+              "Bottle"
+            ],
+            "items": [
+              {
+                "name": "Montepulciano d'Abruzzo DOC",
+                "description": "Smooth with ripe red fruit flavours",
+                "price": "7.50 / 9.50 / 28.00"
+              },
+              {
+                "name": "Nero d'Avola Sicilia DOC",
+                "description": "Full-bodied with black cherry and spice notes",
+                "price": "7.90 / 9.90 / 30.00"
+              },
+              {
+                "name": "Primitivo IGP",
+                "description": "Rich and velvety with hints of plum & chocolate",
+                "price": "8.50 / 10.90 / 32.00"
+              }
+            ]
+          },
+          {
+            "id": "sparkling",
+            "title": "Sparkling wines",
+            "sizes": [
+              "125ml",
+              "Bottle"
+            ],
+            "items": [
+              {
+                "name": "Prosecco DOC",
+                "description": "Light and lively, perfect as an aperitif",
+                "price": "6.50 / 27.00"
+              }
+            ]
+          },
+          {
+            "id": "soft",
+            "title": "Soft drinks",
+            "items": [
+              {
+                "name": "Coca-Cola",
+                "price": "3.00"
+              },
+              {
+                "name": "Coca-Cola Zero",
+                "price": "3.00"
+              },
+              {
+                "name": "Diet Coke",
+                "price": "3.00"
+              },
+              {
+                "name": "San Pellegrino Aranciata",
+                "price": "3.50"
+              },
+              {
+                "name": "San Pellegrino Limonata",
+                "price": "3.50"
+              },
+              {
+                "name": "San Pellegrino Sparkling Water",
+                "price": "3.00"
+              },
+              {
+                "name": "Acqua Panna Still Water",
+                "price": "3.00"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Food menu (PDF)",
+        "url": "https://nuvolapizza.co.uk/assets/menu-2-BVqOmX9l.pdf"
+      },
+      {
+        "label": "Drinks menu (PDF)",
+        "url": "https://nuvolapizza.co.uk/assets/menu-1-CUEgqIRy.pdf"
+      }
+    ],
+    "checked": "2026-12-10"
+  },
+  "delivery": {
+    "intro": "From Market Row to your door, or ready to collect. Delivery prices are set on the apps and differ from the restaurant menu.",
+    "links": [
+      {
+        "label": "Order on Just Eat",
+        "short": "Just Eat",
+        "via": "Just Eat",
+        "href": "https://www.just-eat.co.uk/restaurants-nuvola---brixton-nine-elms/menu"
+      },
+      {
+        "label": "Order on Uber Eats",
+        "short": "Uber Eats",
+        "via": "Uber Eats",
+        "href": "https://www.ubereats.com/gb/store/nuvola/3_-3y3DDVpmj32pdewiJiQ"
+      }
+    ],
+    "bundles": [
+      {
+        "name": "Pizziata for 1",
+        "price": "26.80",
+        "contents": "One pizza, one side, one dip and one soft drink."
+      },
+      {
+        "name": "Sweet Pizziata for 1",
+        "price": "27.80",
+        "contents": "One pizza, one dip, one soft drink and one dessert."
+      },
+      {
+        "name": "Deal for 2",
+        "price": "42.00",
+        "contents": "Two pizzas, two dips and two drinks."
+      },
+      {
+        "name": "Pizziata for 2",
+        "price": "57.75",
+        "contents": "Two pizzas, two sides, one dessert and two soft drinks."
+      }
+    ],
+    "vegan": {
+      "title": "Vegan wood-fired pizza",
+      "note": "On Just Eat, and any pizza in a bundle can be one of these.",
+      "items": [
+        {
+          "name": "Vegan Margherita",
+          "price": "13.95"
+        },
+        {
+          "name": "Vegan Mushrooms and Truffle",
+          "price": "13.95"
+        },
+        {
+          "name": "Vegan Aubergine",
+          "price": "13.95"
+        },
+        {
+          "name": "Vegan Artichoke and Olives",
+          "price": "14.95"
+        },
+        {
+          "name": "Vegan Pesto and Cherry Tomato",
+          "price": "15.95"
+        }
+      ]
+    }
+  },
+  "room": {
+    "title": "The shop in the market",
+    "body": [
+      "Number 4 Market Row is where Franco Manca first lit its oven. Fatjon took the unit in 2025, painted NUVOLA across the fascia and a cloud on the wall inside.",
+      "There are a few seats by the oven and more out front under the arcade roof, where the market walks past your table."
+    ],
+    "photos": [
+      "brixton-arcade-tables",
+      "brixton-front-evening",
+      "margherita-market-table"
+    ]
+  },
+  "photos": {
+    "hero": "margherita-oven-mouth",
+    "door": "brixton-arcade-tables",
+    "rail": [
+      "studio-margherita",
+      "studio-pepperoni",
+      "studio-mushroom-truffle",
+      "studio-artichoke-olives",
+      "studio-nduja-pesto",
+      "studio-aubergine",
+      "studio-ham-mushroom"
+    ]
+  },
+  "seo": {
+    "image": "og/crystal-palace.jpg",
+    "imageAlt": "A margherita at the mouth of the wood-fired oven at Nuvola Brixton",
+    "priceRange": "££"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "title": "Nuvola Crystal Palace",
+      "description": "Draft"
+    },
+    {
+      "path": "/menu/",
+      "title": "Menu · Nuvola Crystal Palace",
+      "description": "Draft"
+    }
+  ],
+  "_draft": true
+}

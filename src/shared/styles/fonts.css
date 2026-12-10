@@ -1,0 +1,37 @@
+/* Roboto Serif, condensed towards the lettering on the Market Row fascia, for headings;
+   Figtree for text. Both are variable fonts, cut down to what the sites use (scripts/fonts.sh). */
+@font-face {
+  font-family: 'Nuvola Serif';
+  src: url('../../assets/fonts/roboto-serif.woff2') format('woff2');
+  font-weight: 400 900;
+  font-stretch: 50% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nuvola Sans';
+  src: url('../../assets/fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fallbacks sized to the web fonts, so the text doesn't jump when they arrive. */
+@font-face {
+  font-family: 'Nuvola Serif Fallback';
+  src: local('Georgia');
+  size-adjust: 86%;
+  ascent-override: 108%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Nuvola Sans Fallback';
+  src: local('Arial');
+  size-adjust: 99%;
+  ascent-override: 96%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}

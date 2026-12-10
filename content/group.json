@@ -1,0 +1,90 @@
+{
+  "name": "Nuvola Pizza",
+  "email": "Nuvolapizzauk@gmail.com",
+  "socials": [
+    { "label": "Instagram", "handle": "@nuvolapizzauk", "url": "https://www.instagram.com/nuvolapizzauk/" },
+    { "label": "TikTok", "handle": "@nuvolapizzauk", "url": "https://www.tiktok.com/@nuvolapizzauk" }
+  ],
+  "legal": "Nuvola Pizza is run by Fatti di Impasto Ltd, company no. 15565667.",
+  "founded": "2025",
+  "hero": {
+    "line": "Biga pizza, light as a cloud.",
+    "sub": "Neapolitan pizza on a dough given about sixty hours, then the wood oven. Three pizzerias in south London."
+  },
+  "dough": {
+    "kicker": "Nuvola means cloud",
+    "title": "The dough is the point",
+    "intro": "Nuvola started from a simple idea: make pizza the right way. Few ingredients, carefully chosen. A dough that is properly made and given the time it needs. Real attention to how it is cooked. No trends.",
+    "hours": 60,
+    "steps": [
+      {
+        "short": "Biga",
+        "label": "Day one",
+        "title": "It starts the day before",
+        "body": "We prepare the biga one day and let it rest: flour, water and a little yeast. It is an evolution of sourdough, and we got here through countless trials, chasing the right balance of fragrance, texture and flavour."
+      },
+      {
+        "short": "Time",
+        "label": "Then we wait",
+        "title": "About sixty hours, start to finish",
+        "body": "Then we make the final dough and let it mature again. A long fermentation, given the time it needs. Nobody hurries it."
+      },
+      {
+        "short": "Nuvola",
+        "label": "The name",
+        "title": "Light as a cloud",
+        "body": "Nuvola is Italian for cloud: a light, soft, highly digestible dough that feels like a cloud with every bite."
+      },
+      {
+        "short": "Fire",
+        "label": "The oven",
+        "title": "Then the fire",
+        "body": "The oven doesn’t forgive mistakes. When a pizza comes out just right, the rim puffs up and catches, and you can taste the difference."
+      }
+    ],
+    "source": { "label": "In Fatjon’s words to Brixton Culture Capital", "url": "https://read.brixtonculturecapital.com/p/nuvola-takes-franco-mancas-first" }
+  },
+  "people": [
+    {
+      "name": "Fatjon",
+      "role": "Founder and pizzaiolo",
+      "body": "Nuvola was born from Fatjon’s dream. He learnt to make pizza in Rome and Naples, moved to London in 2018 and spent seven years at Made of Dough in Brixton. In 2025 he opened Nuvola at 4 Market Row, the unit where Franco Manca began.",
+      "quote": "I have my own style now.",
+      "photo": "fatjon-stretching-dough",
+      "source": { "label": "Brixton Culture Capital, August 2025", "url": "https://read.brixtonculturecapital.com/p/nuvola-takes-franco-mancas-first" }
+    }
+  ],
+  "press": [
+    {
+      "quote": "Nuvola isn’t filling a legend’s shoes—it’s sprinting in them.",
+      "by": "Brixton Culture Capital",
+      "url": "https://read.brixtonculturecapital.com/p/nuvola-takes-franco-mancas-first"
+    }
+  ],
+  "board": [
+    { "key": "tables", "label": "Sit down, table service" },
+    { "key": "book", "label": "Book a table" },
+    { "key": "order", "label": "Order from your phone" },
+    { "key": "delivery", "label": "Delivery and collection" },
+    { "key": "bar", "label": "Cocktails, wine and beer" },
+    { "key": "tuesday", "label": "Half-price Tuesdays" },
+    { "key": "unlimited", "label": "Unlimited pizza and drinks" },
+    { "key": "dogs", "label": "Dogs welcome" }
+  ],
+  "seo": {
+    "image": "og/nuvola.jpg",
+    "imageAlt": "A margherita held at the mouth of Nuvola’s wood-fired oven, beside the NUVOLA Biga Pizza lettering and cloud"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "title": "Nuvola Pizza · Biga pizza in Brixton, Croydon and Crystal Palace",
+      "description": "Neapolitan pizza on a biga dough given about sixty hours, baked in a wood-fired oven: light and soft, like a cloud. Three pizzerias in south London. Book a table or order now."
+    },
+    {
+      "path": "/privacy/",
+      "title": "Privacy · Nuvola Pizza",
+      "description": "What these sites keep on your device and what they send: nothing that identifies you."
+    }
+  ]
+}
