@@ -4,8 +4,9 @@
   "short": "Brixton",
   "fascia": "Biga pizza",
   "kind": "The pizzeria on Market Row",
-  "door": "Sit down under the arcade roof at 4 Market Row. Cocktails, wine, and the whole menu.",
-  "intro": "A white shopfront with our name painted in blue, in the covered arcade of Brixton Village. A few seats inside by the oven, more at the tables out front under the market roof.",
+  "tag": "Market Row",
+  "door": "Where Nuvola began: a small shop in the covered market, with the wood oven inside and tables out under the arcade roof.",
+  "intro": "A white shopfront with our name painted in blue, in the covered arcade of Brixton Village.",
   "address": {
     "street": "4 Market Row, Brixton Village",
     "locality": "London",
@@ -66,14 +67,15 @@
     }
   },
   "board": {
+    "open": "Tue – Sun",
     "tables": true,
-    "book": "On OpenTable",
+    "book": "OpenTable",
     "order": false,
     "delivery": true,
     "bar": true,
-    "tuesday": true,
-    "unlimited": true,
-    "dogs": true
+    "detroit": false,
+    "halfprice": "Tuesdays",
+    "unlimited": true
   },
   "features": [
     "Dogs welcome",
@@ -82,20 +84,25 @@
     "Vegan pizzas"
   ],
   "rating": {
-    "score": "4.9",
-    "count": 462,
-    "checked": "2026-10-18",
+    "score": "4.8",
+    "count": 475,
+    "checked": "2026-12-10",
     "url": "https://www.google.com/maps/search/?api=1&query=Nuvola+Pizza%2C+4+Market+Row%2C+London+SW9+8LD&query_place_id=ChIJRaAWY1cFdkgRQG9_VmA13Ow"
   },
   "reviews": [
     {
-      "text": "Very good pizza. One of the best we had in Brixton",
-      "author": "Jac L",
+      "text": "Dough is delicious and a good variety of toppings available, including a couple of really nice vegetarian ones.",
+      "author": "AJ",
       "source": "Google"
     },
     {
-      "text": "Made to order and more value for money than any pizza I’ve ordered in South London…",
-      "author": "Supriya Iyer",
+      "text": "Truffle Parmesan fries, pepperoni & hot honey and jalepeno pizzas were all great!",
+      "author": "Hannah Kett",
+      "source": "Google"
+    },
+    {
+      "text": "Fabio was super nice. Lovely food and people.",
+      "author": "Daniele Spadaro",
       "source": "Google"
     }
   ],
@@ -104,8 +111,8 @@
       "id": "tuesday",
       "when": "Every Tuesday",
       "title": "Half-price pizza",
-      "body": "All pizzas are half price on Tuesdays, lunch and dinner.",
-      "note": "Offers can change, so check when you book.",
+      "body": "All pizzas are half price on Tuesdays. It gets busy, so book.",
+      "note": "Offers can change. Check when you book.",
       "cta": "primary",
       "tone": "tomato"
     },
@@ -116,6 +123,19 @@
       "body": "Pizza from the wood oven for as long as your table lasts, with Aperol Spritz, Prosecco and Peroni to go with it.",
       "page": "/unlimited/",
       "tone": "paper"
+    },
+    {
+      "id": "special",
+      "when": "Every week",
+      "title": "A weekly special",
+      "body": "Alongside the menu there is a special pizza each week, made with what is in season. Ask at the table, or look on Instagram.",
+      "cta": {
+        "label": "See it on Instagram",
+        "short": "Instagram",
+        "via": "Instagram",
+        "href": "https://www.instagram.com/nuvolapizzauk/"
+      },
+      "tone": "blue"
     }
   ],
   "unlimited": {
@@ -132,7 +152,7 @@
     "how": [
       "Book it as an experience on OpenTable. Big table? Book ahead.",
       "Your 90 minutes start when you’re seated and the first order goes in.",
-      "Switch drinks as you like."
+      "Switch between the drinks as you like."
     ],
     "smallPrint": "Dates, times and the current price are shown on OpenTable when you book.",
     "action": {
@@ -144,7 +164,7 @@
   },
   "menu": {
     "intro": "The sit-down menu at Market Row.",
-    "note": "A gluten-free base is £3 extra. Tell us about allergies when you order.",
+    "note": "A gluten-free base is £3 extra. Please tell us about allergies when you order.",
     "menus": [
       {
         "id": "food",
@@ -158,59 +178,62 @@
                 "name": "Margherita",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Basil & Olive Oil",
                 "price": "9.95",
-                "photo": "studio-margherita"
+                "photo": "pizza-margherita"
               },
               {
                 "name": "Pepperoni & Hot Honey",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Pepperoni, Basil & Olive Oil, and a touch of Honey",
                 "price": "12.50",
-                "photo": "studio-pepperoni"
+                "photo": "pizza-pepperoni-hot-honey"
               },
               {
                 "name": "Mushroom & Truffle",
                 "description": "Fior di Latte Mozzarella, Mushrooms, Parmesan & Truffle Oil",
                 "price": "11.50",
-                "photo": "studio-mushroom-truffle"
+                "photo": "pizza-mushroom-truffle"
               },
               {
                 "name": "Sausage & Friarielli Pesto",
                 "description": "Friarielli pesto base (broccoli rabe), Fior di Latte Mozzarella, Pork Sausage, Parmesan & Olive Oil",
                 "price": "13.50",
-                "signature": "Our own take: the friarielli is blitzed into a pesto, so every bite carries greens and sausage."
+                "signature": "Our own take: the friarielli is blitzed into a pesto, so every bite carries greens and sausage.",
+                "photo": "pizza-sausage-friarielli"
               },
               {
                 "name": "Parma Ham & Rocket",
                 "description": "Fior di Latte Mozzarella (white base), datterini cherry tomato, Parma Ham, Rocket & Parmesan",
-                "price": "13.95"
+                "price": "13.95",
+                "photo": "pizza-parma-ham-rocket"
               },
               {
                 "name": "Artichoke & Olives",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Artichoke, Black Olives, Olive Oil, Oregano",
                 "price": "11.95",
-                "photo": "studio-artichoke-olives"
+                "photo": "pizza-artichoke-olives"
               },
               {
                 "name": "Nduja & Pesto",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Nduja, Pesto, Olive Oil",
                 "price": "12.95",
-                "photo": "studio-nduja-pesto"
+                "photo": "pizza-nduja-pesto"
               },
               {
                 "name": "Spicy Salame & Jalapeño",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Spicy Salami, Jalapeño, Red Onion, Olive Oil",
-                "price": "12.50"
+                "price": "12.50",
+                "photo": "pizza-spicy-salame-jalapeno"
               },
               {
                 "name": "Aubergine",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Grilled Aubergine, Salted Ricotta, Basil & Olive Oil",
                 "price": "10.95",
-                "photo": "studio-aubergine"
+                "photo": "pizza-aubergine"
               },
               {
                 "name": "Ham & Mushroom",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Mushrooms, Ham, Basil & Olive Oil",
                 "price": "11.95",
-                "photo": "studio-ham-mushroom"
+                "photo": "pizza-ham-mushroom"
               }
             ]
           },
@@ -221,37 +244,44 @@
               {
                 "name": "Nocellara Olives",
                 "description": "Sicilian olives (GF & VG)",
-                "price": "3.50"
+                "price": "3.50",
+                "photo": "nocellara-olives"
               },
               {
                 "name": "Stuffed Olives Ascolane",
                 "description": "Olives stuffed with beef, pork and rolled in breadcrumbs",
-                "price": "6.50"
+                "price": "6.50",
+                "photo": "stuffed-olives"
               },
               {
                 "name": "Cheese Garlic Bread",
                 "description": "Fior di Latte Mozzarella, Garlic Oil, Rosemary",
-                "price": "7.00"
+                "price": "7.00",
+                "photo": "garlic-bread"
               },
               {
                 "name": "Anchovies Cheese Garlic Bread",
                 "description": "Fior di Latte Mozzarella, Anchovies, Rosemary & Garlic Oil",
-                "price": "8.00"
+                "price": "8.00",
+                "photo": "garlic-bread-anchovies"
               },
               {
                 "name": "Parmesan & Truffle Fries",
                 "description": "Fries, Cheese and Truffle Oil",
-                "price": "5.00"
+                "price": "5.00",
+                "photo": "fries-parmesan-truffle"
               },
               {
                 "name": "Arancini Mushrooms & Gorgonzola",
                 "description": "With Truffle Oil and Parmesan",
-                "price": "7.00"
+                "price": "7.00",
+                "photo": "arancini"
               },
               {
                 "name": "Fried Mozzarella & Hot Honey",
                 "description": "Spicy Honey",
-                "price": "6.50"
+                "price": "6.50",
+                "photo": "fried-mozzarella"
               },
               {
                 "name": "Mac and Cheese Cubes",
@@ -261,7 +291,8 @@
               {
                 "name": "Fried Artichoke",
                 "description": "Fried Artichoke with Rosemary Aioli",
-                "price": "9.00"
+                "price": "9.00",
+                "photo": "fried-artichoke"
               }
             ]
           },
@@ -272,22 +303,26 @@
               {
                 "name": "Rocket & Cherry Tomato",
                 "description": "Rocket, cherry tomato, Grana Padano, Balsamic Vinegar",
-                "price": "5.00"
+                "price": "5.00",
+                "photo": "rocket-cherry-tomato"
               },
               {
                 "name": "Rocket & Ricotta Salted",
                 "description": "Rocket, Artichoke, Pickled red onion & Ricotta salted",
-                "price": "6.00"
+                "price": "6.00",
+                "photo": "rocket-ricotta"
               },
               {
                 "name": "Burrata & Parma Ham",
                 "description": "Burrata, Parma ham, olive oil",
-                "price": "9.00"
+                "price": "9.00",
+                "photo": "burrata-parma-ham"
               },
               {
                 "name": "Burrata & Datterini",
                 "description": "Burrata, Datterini cherry tomato & Pesto",
-                "price": "8.00"
+                "price": "8.00",
+                "photo": "burrata-datterini"
               }
             ]
           },
@@ -297,7 +332,8 @@
             "items": [
               {
                 "name": "Homemade Tiramisu",
-                "price": "7.00"
+                "price": "7.00",
+                "photo": "tiramisu"
               },
               {
                 "name": "Hackney Gelato Ice-Cream",
@@ -307,7 +343,8 @@
               {
                 "name": "Pizza Sorriso Nutella/Pistachio",
                 "description": "Closed pizza filled with Nutella/pistachio cream",
-                "price": "9.00"
+                "price": "9.00",
+                "photo": "pizza-sorriso"
               }
             ]
           },
@@ -626,18 +663,18 @@
     ],
     "sources": [
       {
-        "label": "Food menu (PDF)",
+        "label": "food menu",
         "url": "https://nuvolapizza.co.uk/assets/menu-2-BVqOmX9l.pdf"
       },
       {
-        "label": "Drinks menu (PDF)",
+        "label": "drinks menu",
         "url": "https://nuvolapizza.co.uk/assets/menu-1-CUEgqIRy.pdf"
       }
     ],
     "checked": "2026-12-10"
   },
   "delivery": {
-    "intro": "From Market Row to your door, or ready to collect. Delivery prices are set on the apps and differ from the restaurant menu.",
+    "intro": "From Market Row to your door, or ready to collect. Prices on the delivery apps are set there and differ from the restaurant menu.",
     "links": [
       {
         "label": "Order on Just Eat",
@@ -666,7 +703,7 @@
       {
         "name": "Deal for 2",
         "price": "42.00",
-        "contents": "Two pizzas, two dips and two drinks."
+        "contents": "Two pizzas, two dips and two soft drinks."
       },
       {
         "name": "Pizziata for 2",
@@ -674,9 +711,10 @@
         "contents": "Two pizzas, two sides, one dessert and two soft drinks."
       }
     ],
+    "bundlesFrom": "Just Eat",
     "vegan": {
       "title": "Vegan wood-fired pizza",
-      "note": "On Just Eat, and any pizza in a bundle can be one of these.",
+      "note": "Prices on Just Eat. Any pizza in a bundle can be one of these.",
       "items": [
         {
           "name": "Vegan Margherita",
@@ -704,7 +742,7 @@
   "room": {
     "title": "The shop in the market",
     "body": [
-      "Number 4 Market Row is where Franco Manca first lit its oven. Fatjon took the unit in 2025, painted NUVOLA across the fascia and a cloud on the wall inside.",
+      "Number 4 Market Row is the unit where Franco Manca first lit its oven. Fatjon took it on in 2025 and put NUVOLA across the fascia and a cloud on the wall inside.",
       "There are a few seats by the oven and more out front under the arcade roof, where the market walks past your table."
     ],
     "photos": [
@@ -715,16 +753,7 @@
   },
   "photos": {
     "hero": "margherita-oven-mouth",
-    "door": "brixton-arcade-tables",
-    "rail": [
-      "studio-margherita",
-      "studio-pepperoni",
-      "studio-mushroom-truffle",
-      "studio-artichoke-olives",
-      "studio-nduja-pesto",
-      "studio-aubergine",
-      "studio-ham-mushroom"
-    ]
+    "door": "brixton-arcade-tables"
   },
   "seo": {
     "image": "og/brixton.jpg",
@@ -735,12 +764,12 @@
     {
       "path": "/",
       "title": "Nuvola Brixton · Biga pizza on Market Row, Brixton Village",
-      "description": "Wood-fired Neapolitan pizza on a sixty-hour biga dough at 4 Market Row, Brixton Village. Book a table on OpenTable, or order delivery and collection."
+      "description": "Wood-fired Neapolitan pizza on a sixty-hour biga dough at 4 Market Row, Brixton Village. Half-price pizza on Tuesdays. Book a table, or order delivery and collection."
     },
     {
       "path": "/menu/",
       "title": "Menu · Nuvola Brixton",
-      "description": "The Nuvola Brixton menu with prices: wood-fired biga pizzas, starters, insalate, dessert, cocktails, wine and beer at 4 Market Row."
+      "description": "The Nuvola Brixton menu with prices: wood-fired biga pizzas from £9.95, starters, insalate, dessert, cocktails, wine and beer at 4 Market Row."
     },
     {
       "path": "/unlimited/",

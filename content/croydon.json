@@ -2,16 +2,17 @@
   "id": "croydon",
   "name": "Boxpark Croydon",
   "short": "Croydon",
-  "fascia": "Biga pizza",
+  "fascia": "Unit 38",
   "kind": "The stall at Boxpark",
-  "door": "Unit 38 in the food hall by East Croydon station. Order from your table, eat with everyone else.",
-  "intro": "A black-framed unit in Boxpark Croydon with our oven behind the counter. Take any table in the hall, order from your phone, and the pizza comes out of unit 38.",
+  "tag": "Boxpark",
+  "door": "Unit 38 in the food hall beside East Croydon station. Take any table, order from your phone, eat with everyone else.",
+  "intro": "A black-framed unit in Boxpark Croydon with our oven behind the counter.",
   "address": {
     "street": "Unit 38, Boxpark Croydon, 99 George Street",
     "locality": "Croydon",
     "postcode": "CR0 1LD",
     "line": "Unit 38, Boxpark Croydon, 99 George Street, CR0 1LD",
-    "where": "Next to East Croydon station"
+    "where": "Beside East Croydon station"
   },
   "geo": {
     "lat": 51.3762,
@@ -53,8 +54,14 @@
       "22:00"
     ]
   },
-  "exceptions": [],
-  "hoursNote": "These are our kitchen’s hours. Boxpark itself opens earlier and closes later.",
+  "exceptions": [
+    {
+      "date": "2026-12-25",
+      "hours": null,
+      "label": "Christmas Day, Boxpark is closed"
+    }
+  ],
+  "hoursNote": "These are our kitchen’s hours; Boxpark itself opens earlier and closes later. On Boxing Day the hall shuts at 8pm.",
   "actions": {
     "primary": {
       "label": "Order at your table",
@@ -65,19 +72,20 @@
     "secondary": {
       "label": "Book a table",
       "short": "Book",
-      "via": "Boxpark Croydon",
+      "via": "Boxpark",
       "href": "https://www.boxpark.co.uk/venues/croydon/food-and-drink/nuvola-pizza?book=true"
     }
   },
   "board": {
-    "tables": false,
-    "book": "Through Boxpark",
+    "open": "Every day",
+    "tables": "Hall tables",
+    "book": "Via Boxpark",
     "order": true,
     "delivery": true,
-    "bar": false,
-    "tuesday": false,
-    "unlimited": false,
-    "dogs": false
+    "bar": "Soft drinks",
+    "detroit": false,
+    "halfprice": false,
+    "unlimited": false
   },
   "features": [
     "Order from your phone",
@@ -86,9 +94,9 @@
     "Vegan options"
   ],
   "rating": {
-    "score": "4.4",
-    "count": 102,
-    "checked": "2026-10-18",
+    "score": "4.3",
+    "count": 104,
+    "checked": "2026-12-10",
     "url": "https://www.google.com/maps/search/?api=1&query=Nuvola+Pizza%2C+Boxpark+Croydon%2C+99+George+Street%2C+CR0+1LD&query_place_id=ChIJj1gwFOcHdkgRSzDAj43wP5s"
   },
   "reviews": [
@@ -104,9 +112,18 @@
     }
   ],
   "offers": [],
+  "how": {
+    "title": "How it works",
+    "kicker": "Order at your table",
+    "steps": [
+      "Take any table in the hall.",
+      "Open Nuvola Pizza on me&u.",
+      "Order and pay on your phone. Your pizza is made at unit 38."
+    ]
+  },
   "menu": {
     "intro": "The stall menu at Boxpark Croydon, the same one you order from on me&u.",
-    "note": "VP and HP are marked as on our printed menu. Gluten-free base and vegan mozzarella are extras on me&u.",
+    "note": "VP and HP are marked as on our printed menu. A gluten-free base and vegan mozzarella are extras when you order.",
     "menus": [
       {
         "id": "food",
@@ -123,7 +140,7 @@
                 "marks": [
                   "VP"
                 ],
-                "photo": "studio-margherita"
+                "photo": "pizza-margherita"
               },
               {
                 "name": "Pepperoni & Hot Honey",
@@ -132,7 +149,7 @@
                 "marks": [
                   "HP"
                 ],
-                "photo": "studio-pepperoni"
+                "photo": "pizza-pepperoni-hot-honey"
               },
               {
                 "name": "Mushroom & Truffle",
@@ -141,13 +158,14 @@
                 "marks": [
                   "VP"
                 ],
-                "photo": "studio-mushroom-truffle"
+                "photo": "pizza-mushroom-truffle"
               },
               {
                 "name": "Sausage & Friarielli Pesto",
                 "description": "Friarielli pesto base (broccoli rabe), Fior di Latte Mozzarella, Italian Sausage, Parmesan",
                 "price": "12.50",
-                "signature": "Our own take: the friarielli is blitzed into a pesto, so every bite carries greens and sausage."
+                "signature": "Our own take: the friarielli is blitzed into a pesto, so every bite carries greens and sausage.",
+                "photo": "pizza-sausage-friarielli"
               },
               {
                 "name": "Nduja",
@@ -160,18 +178,20 @@
                 "price": "10.95",
                 "marks": [
                   "VP"
-                ]
+                ],
+                "photo": "pizza-aubergine-pesto"
               },
               {
                 "name": "Ham & Mushroom",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Mushrooms, Ham, Basil & Olive Oil",
                 "price": "11.50",
-                "photo": "studio-ham-mushroom"
+                "photo": "pizza-ham-mushroom"
               },
               {
                 "name": "Chicken BBQ",
                 "description": "Tomato sauce, Fior di Latte Mozzarella, Chicken Strips, Barbecue Sauce, Basil & Olive Oil",
-                "price": "11.95"
+                "price": "11.95",
+                "photo": "pizza-chicken-bbq"
               }
             ]
           },
@@ -182,16 +202,19 @@
               {
                 "name": "Parmesan & Truffle Fries",
                 "description": "Fries, Cheese and Truffle Oil",
-                "price": "4.00"
+                "price": "4.00",
+                "photo": "fries-parmesan-truffle"
               },
               {
                 "name": "Arancini Mushrooms & Gorgonzola",
                 "description": "With Truffle Oil and Parmesan",
-                "price": "5.50"
+                "price": "5.50",
+                "photo": "arancini"
               },
               {
                 "name": "Fried Mozzarella & Hot Honey",
-                "price": "5.00"
+                "price": "5.00",
+                "photo": "fried-mozzarella"
               },
               {
                 "name": "Frittatina",
@@ -206,7 +229,8 @@
             "items": [
               {
                 "name": "Classic Homemade Tiramisu",
-                "price": "6.00"
+                "price": "6.00",
+                "photo": "tiramisu"
               }
             ]
           },
@@ -297,21 +321,17 @@
     ],
     "sources": [
       {
-        "label": "Boxpark Croydon menu (PDF)",
+        "label": "Boxpark Croydon menu",
         "url": "https://24-social.com/boxpark/1767778478-nuvolapizzamenu-boxpark-croydon"
-      },
-      {
-        "label": "me&u",
-        "url": "https://www.meandu.app/bpf-croydon/counter/nuvola-pizza"
       }
     ],
     "checked": "2026-12-10"
   },
   "delivery": {
-    "intro": "From Boxpark to your door, or ready to collect. Delivery prices are set on the apps and differ from the stall menu.",
+    "intro": "Collect from unit 38 through Just Eat, or have it delivered by Uber Eats. Prices on the apps are set there and differ from the stall menu.",
     "links": [
       {
-        "label": "Order on Just Eat",
+        "label": "Collect with Just Eat",
         "short": "Just Eat",
         "via": "Just Eat",
         "href": "https://www.just-eat.co.uk/restaurants-nuvola---croydon-croydon-cr0/menu"
@@ -330,9 +350,10 @@
         "contents": "Two pizzas, two dips and two soft drinks."
       }
     ],
+    "bundlesFrom": "Just Eat",
     "vegan": {
       "title": "Vegan wood-fired pizza",
-      "note": "On Just Eat. At the stall, vegan mozzarella is an extra on any pizza.",
+      "note": "Prices on Just Eat.",
       "items": [
         {
           "name": "Vegan Margherita",
@@ -352,7 +373,7 @@
   "room": {
     "title": "The stall in the hall",
     "body": [
-      "Boxpark is a food hall built from shipping containers beside East Croydon station: long benches, big screens, and a different kitchen in every unit.",
+      "Boxpark is a food hall built from shipping containers beside East Croydon station: long benches, big screens and a different kitchen in every unit.",
       "Ours is number 38, with the oven on show behind the counter."
     ],
     "photos": [
@@ -362,13 +383,7 @@
   },
   "photos": {
     "hero": "croydon-pizza-in-the-hall",
-    "door": "croydon-unit-38",
-    "rail": [
-      "studio-margherita",
-      "studio-pepperoni",
-      "studio-mushroom-truffle",
-      "studio-ham-mushroom"
-    ]
+    "door": "croydon-unit-38"
   },
   "seo": {
     "image": "og/croydon.jpg",
@@ -379,7 +394,7 @@
     {
       "path": "/",
       "title": "Nuvola Croydon · Biga pizza at Boxpark Croydon",
-      "description": "Wood-fired Neapolitan pizza on a sixty-hour biga dough at Unit 38, Boxpark Croydon, by East Croydon station. Order at your table, or get it delivered."
+      "description": "Wood-fired Neapolitan pizza on a sixty-hour biga dough at Unit 38, Boxpark Croydon, beside East Croydon station. Order at your table, collect, or get it delivered."
     },
     {
       "path": "/menu/",

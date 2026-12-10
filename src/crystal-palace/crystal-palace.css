@@ -1,0 +1,79 @@
+/* Nuvola Crystal Palace: the cream fascia with navy Art Deco capitals, bottle-green
+   tiles, the burgundy bar, and the cream-and-navy printed menus. */
+:root[data-site='crystal-palace'] {
+  --paper: #f4ecd9;
+  --paper-2: #eadfc5;
+  --card: #fbf6e8;
+  --ink: #1b2440;
+  --ink-2: #4a5270;
+  --sky: #27357e;
+  --blue: #27357e;
+  --cobalt: #27357e;
+  --slate: #6f7bb3;
+  --tomato: #b5372a;
+  --line: rgb(27 36 64 / 0.2);
+  --line-2: rgb(27 36 64 / 0.1);
+  --accent: #27357e;
+  --heading: #27357e;
+  --mark: #27357e;
+  --cloud-outline: #27357e;
+  --cloud-fill: #8d97c6;
+  --frame: #12382b;
+  --sign: #f8efd6;
+  --sign-word: #27357e;
+  --rail: #eadfc5;
+  --strip: #6b1d2a;
+  --on-strip: #f8efd6;
+  --strip-kicker: #f0c66b;
+  --hero-focus: 50% 68%;
+
+  /* the broad serif of the printed menus */
+  --display-stretch: 92%;
+  --display-weight: 800;
+  --display-tracking: -0.012em;
+  --display-leading: 1;
+}
+
+/* the fascia: lit cream with a dark edge, between green tile piers */
+.front-sign {
+  border-block: 5px solid #12382b;
+  box-shadow: inset 0 -14px 20px -14px rgb(214 160 43 / 0.4);
+}
+
+.footer {
+  --foot: #12382b;
+  --on-foot: #f8efd6;
+  --cloud-fill: #2c5a48;
+}
+
+.menu-page {
+  --sheet: #f4ecd9;
+  --sheet-ink: #1b2440;
+  --sheet-2: #4a5270;
+  --sheet-line: rgb(27 36 64 / 0.26);
+  --sheet-head: #27357e;
+}
+
+.menu-brand {
+  font-family: var(--serif);
+  font-stretch: 96%;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #27357e;
+  opacity: 1;
+}
+
+.menu-flourish {
+  display: none;
+}
+
+.menu-section-title {
+  border-top: 0;
+  text-align: left;
+  font-family: var(--serif);
+  font-stretch: 92%;
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: 0.02em;
+  color: #27357e;
+}

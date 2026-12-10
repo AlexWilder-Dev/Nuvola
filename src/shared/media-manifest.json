@@ -35,18 +35,6 @@
     "tone": "rgb(136,120,104)",
     "from": "site-02.jpg{}"
   },
-  "brixton-front-diners": {
-    "w": 1200,
-    "h": 1600,
-    "widths": [
-      360,
-      720,
-      960,
-      1440
-    ],
-    "tone": "rgb(104,104,104)",
-    "from": "site-04.jpg{}"
-  },
   "brixton-arcade-tables": {
     "w": 900,
     "h": 1600,
@@ -81,42 +69,6 @@
     ],
     "tone": "rgb(216,200,168)",
     "from": "site-06.jpg{}"
-  },
-  "sausage-mushroom-pizza-overhead": {
-    "w": 1200,
-    "h": 1600,
-    "widths": [
-      360,
-      720,
-      960,
-      1440
-    ],
-    "tone": "rgb(216,184,152)",
-    "from": "site-08.jpg{}"
-  },
-  "pizza-round": {
-    "w": 1147,
-    "h": 1147,
-    "widths": [
-      360,
-      720,
-      960,
-      1440
-    ],
-    "tone": "rgb(216,184,152)",
-    "from": "site-08.jpg{\"crop\":[0.025,0.128,0.956,0.717]}"
-  },
-  "pepperoni-pizza-overhead": {
-    "w": 1200,
-    "h": 1600,
-    "widths": [
-      360,
-      720,
-      960,
-      1440
-    ],
-    "tone": "rgb(216,184,136)",
-    "from": "site-09.jpg{}"
   },
   "croydon-unit-38": {
     "w": 3024,
@@ -154,84 +106,323 @@
     "tone": "rgb(88,72,56)",
     "from": "site-chef-fatjon.jpg{}"
   },
-  "studio-margherita": {
-    "w": 550,
-    "h": 440,
+  "crystal-palace-oven-margherita": {
+    "w": 3024,
+    "h": 4032,
     "widths": [
       360,
-      720
+      720,
+      960,
+      1440
     ],
-    "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778328-nuvola-pizza-margherita.jpg{}"
+    "tone": "rgb(8,8,8)",
+    "from": "google-owner-crystal-palace-oven-margherita.jpg{}"
   },
-  "studio-pepperoni": {
-    "w": 550,
-    "h": 440,
+  "table-spread": {
+    "w": 2413,
+    "h": 1620,
     "widths": [
       360,
-      720
+      720,
+      960,
+      1440
     ],
-    "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778379-nuvola-pizza-pepe.jpg{}"
+    "tone": "rgb(216,184,152)",
+    "from": "justeat-brixton-banner-table-spread.jpg{}"
   },
-  "studio-mushroom-truffle": {
-    "w": 550,
-    "h": 440,
+  "table-spread-wide": {
+    "w": 2878,
+    "h": 1399,
     "widths": [
       360,
-      720
+      720,
+      960,
+      1440
     ],
-    "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778367-nuvola-pizza-mushroom.jpg{}"
+    "tone": "rgb(200,168,120)",
+    "from": "justeat-croydon-banner-table-spread-wide.jpg{}"
   },
-  "studio-aubergine": {
-    "w": 550,
-    "h": 440,
+  "six-pizzas": {
+    "w": 3436,
+    "h": 2577,
     "widths": [
       360,
-      720
+      720,
+      960,
+      1440
     ],
-    "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778353-nuvola-pizza-aubergine.jpg{}"
+    "tone": "rgb(120,40,8)",
+    "from": "google-owner-croydon-six-pizzas.jpg{}"
   },
-  "studio-ham-mushroom": {
-    "w": 550,
-    "h": 440,
+  "pizza-round": {
+    "w": 1539,
+    "h": 1539,
     "widths": [
       360,
-      720
+      720,
+      960
     ],
-    "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778311-nuvola-pizza-ham.jpg{}"
+    "tone": "rgb(232,200,152)",
+    "from": "justeat-brixton-12-margherita.jpg{\"crop\":[0.131,0,0.714,0.952],\"max\":960}"
   },
-  "studio-nduja-pesto": {
-    "w": 550,
-    "h": 440,
+  "pizza-margherita": {
+    "w": 2156,
+    "h": 1617,
     "widths": [
       360,
       720
     ],
-    "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778398-nuvola-pizza-nduja.jpg{}"
+    "tone": "rgb(232,200,152)",
+    "from": "justeat-brixton-12-margherita.jpg{\"max\":720}"
   },
-  "studio-artichoke-olives": {
-    "w": 550,
-    "h": 440,
+  "pizza-pepperoni-hot-honey": {
+    "w": 2108,
+    "h": 1581,
     "widths": [
       360,
       720
     ],
-    "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778410-nuvola-pizza-arti.jpg{}"
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-12-pepperoni-and-hot-honey.jpg{\"max\":720}"
   },
-  "studio-selection": {
-    "w": 550,
-    "h": 440,
+  "pizza-mushroom-truffle": {
+    "w": 2156,
+    "h": 1617,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-12-mushroom-and-truffle.jpg{\"max\":720}"
+  },
+  "pizza-sausage-friarielli": {
+    "w": 2020,
+    "h": 1515,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,184,136)",
+    "from": "justeat-brixton-12-sausage-and-friarielli-pesto.jpg{\"max\":720}"
+  },
+  "pizza-parma-ham-rocket": {
+    "w": 2027,
+    "h": 1520,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,200,152)",
+    "from": "justeat-brixton-12-parma-ham-and-rocket.jpg{\"max\":720}"
+  },
+  "pizza-artichoke-olives": {
+    "w": 2089,
+    "h": 1567,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-12-artichoke-and-olives.jpg{\"max\":720}"
+  },
+  "pizza-nduja-pesto": {
+    "w": 2116,
+    "h": 1587,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-12-nduja-and-pesto.jpg{\"max\":720}"
+  },
+  "pizza-spicy-salame-jalapeno": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-12-spicy-salame-and-jalapeno.jpg{\"max\":720}"
+  },
+  "pizza-aubergine": {
+    "w": 2020,
+    "h": 1515,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(200,168,120)",
+    "from": "justeat-brixton-12-aubergine.jpg{\"max\":720}"
+  },
+  "pizza-ham-mushroom": {
+    "w": 2129,
+    "h": 1597,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-12-ham-and-mushroom.jpg{\"max\":720}"
+  },
+  "pizza-aubergine-pesto": {
+    "w": 1728,
+    "h": 1296,
     "widths": [
       360,
       720
     ],
     "tone": "rgb(232,232,232)",
-    "from": "boxpark-1767778430-nuvola-pizza-selection.jpg{}"
+    "from": "justeat-croydon-12-aubergine-and-pesto-pizza.jpg{\"max\":720}"
+  },
+  "pizza-chicken-bbq": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "justeat-croydon-chicken-bbq.jpg{\"max\":720}"
+  },
+  "fries-parmesan-truffle": {
+    "w": 2020,
+    "h": 1515,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-parmesan-and-truffle-fries.jpg{\"max\":720}"
+  },
+  "arancini": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,216,216)",
+    "from": "justeat-brixton-arancini-mushrooms-and-gorgonzola.jpg{\"max\":720}"
+  },
+  "fried-mozzarella": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-fried-mozzarella-and-hot-honey.jpg{\"max\":720}"
+  },
+  "fried-artichoke": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-fried-artichoke.jpg{\"max\":720}"
+  },
+  "stuffed-olives": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,184,136)",
+    "from": "justeat-brixton-stuffed-olives-ascolane.jpg{\"max\":720}"
+  },
+  "nocellara-olives": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-nocellara-olives.jpg{\"max\":720}"
+  },
+  "garlic-bread": {
+    "w": 2005,
+    "h": 1504,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-cheese-garlic-bread.jpg{\"max\":720}"
+  },
+  "garlic-bread-anchovies": {
+    "w": 2061,
+    "h": 1546,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-anchovies-cheese-garlic-bread.jpg{\"max\":720}"
+  },
+  "burrata-parma-ham": {
+    "w": 1999,
+    "h": 1499,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-burrata-and-parma-ham.jpg{\"max\":720}"
+  },
+  "burrata-datterini": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-burrata-and-datterini.jpg{\"max\":720}"
+  },
+  "rocket-cherry-tomato": {
+    "w": 1943,
+    "h": 1457,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,200,152)",
+    "from": "justeat-brixton-rocket-and-cherry-tomato.jpg{\"max\":720}"
+  },
+  "rocket-ricotta": {
+    "w": 2048,
+    "h": 1536,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-rocket-and-ricotta-salad.jpg{\"max\":720}"
+  },
+  "tiramisu": {
+    "w": 1728,
+    "h": 1296,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(216,184,136)",
+    "from": "justeat-brixton-tiramisu.jpg{\"max\":720}"
+  },
+  "pizza-sorriso": {
+    "w": 1536,
+    "h": 1152,
+    "widths": [
+      360,
+      720
+    ],
+    "tone": "rgb(232,232,232)",
+    "from": "justeat-brixton-pizza-sorriso-nutella-or-pistachio-cream.jpg{\"max\":720}"
   }
 }

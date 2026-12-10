@@ -16,7 +16,7 @@ const MANIFEST = 'src/shared/media-manifest.json'
 const WIDTHS = [360, 720, 960, 1440]
 const all = process.argv.includes('--all')
 
-// [original, name, { crop: [left, top, width, height] as fractions of the original }]
+// [original, name, { crop: [left, top, width, height] as fractions of the original, max: widest file to make }]
 const PHOTOS = JSON.parse(readFileSync('scripts/photos.json', 'utf8'))
 
 mkdirSync(OUT, { recursive: true })
@@ -34,7 +34,8 @@ for (const [file, name, opts = {}] of PHOTOS) {
   }
   const buf = await img.toBuffer()
   const meta = await sharp(buf).metadata()
-  const widths = WIDTHS.filter((w, i) => w <= meta.width || i === 0 || WIDTHS[i - 1] < meta.width)
+  // `max`: the widest file worth making, for a photo that is only ever shown small
+  const widths = WIDTHS.filter((w, i) => w <= (opts.max ?? Infinity) && (w <= meta.width || i === 0 || WIDTHS[i - 1] < meta.width))
   const done = manifest[name] && manifest[name].from === file + JSON.stringify(opts) && widths.every((w) => existsSync(path.join(OUT, `${name}-${w}.avif`)))
   if (done && !all) {
     next[name] = manifest[name]

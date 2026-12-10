@@ -70,6 +70,8 @@ export interface Offer {
   cta?: 'primary' | 'secondary' | Action
   /** a page of this site with the whole story: "/unlimited/" */
   page?: string
+  /** what the link to that page says, if not "How it works" */
+  pageLabel?: string
   tone: 'tomato' | 'blue' | 'paper'
 }
 
@@ -95,6 +97,8 @@ export interface Venue {
   fascia: string
   /** one line on what kind of place it is: "The pizzeria on Market Row" */
   kind: string
+  /** where it is, in a couple of words, for the door on the main site: "Market Row" */
+  tag: string
   /** a sentence for the main site's door */
   door: string
   intro: string
@@ -125,10 +129,12 @@ export interface Venue {
     action: Action
   }
   special?: { name: string; description: string; price?: string; week?: string }
-  menu: { intro: string; note?: string; menus: Menu[]; sources: Source[]; checked: string }
-  delivery?: { intro: string; links: Action[]; bundles: Bundle[]; vegan?: { title: string; note?: string; items: MenuItem[] } }
+  /** for a place that works differently from a restaurant: the steps, in order */
+  how?: { title: string; kicker: string; steps: string[] }
+  menu: { intro: string; note?: string; menus: Menu[]; sources: Source[]; sourceNote?: string; /** YYYY-MM-DD: when the menu was last checked against Nuvola's own */ checked: string }
+  delivery?: { intro: string; links: Action[]; bundles: Bundle[]; /** whose listing the bundles are on */ bundlesFrom?: string; vegan?: { title: string; note?: string; items: MenuItem[] } }
   room: { title: string; body: string[]; photos: PhotoName[] }
-  photos: { hero: PhotoName; door: PhotoName; rail: PhotoName[] }
+  photos: { hero: PhotoName; door: PhotoName }
   seo: { image: string; imageAlt: string; priceRange: string }
   pages: PageMeta[]
 }
@@ -155,11 +161,13 @@ export interface Group {
   pages: PageMeta[]
 }
 
-export const GROUP = group as Group
+// JSON knows an opening time as a list of strings, not as a pair; scripts/check-content.mjs
+// checks every shape before each build, so the files are taken at their word here.
+export const GROUP = group as unknown as Group
 export const VENUES: Record<VenueId, Venue> = {
-  brixton: brixton as Venue,
-  croydon: croydon as Venue,
-  'crystal-palace': crystalPalace as Venue,
+  brixton: brixton as unknown as Venue,
+  croydon: croydon as unknown as Venue,
+  'crystal-palace': crystalPalace as unknown as Venue,
 }
 export const VENUE_LIST: Venue[] = [VENUES.brixton, VENUES.croydon, VENUES['crystal-palace']]
 

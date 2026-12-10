@@ -14,17 +14,19 @@ export function Home() {
     <>
       <section className="street" aria-labelledby="street-title">
         <div className="wrap">
-          <div className="sign">
-            <Cloud className="sign-cloud" />
-            <h1 className="sign-word">
-              <Wordmark className="sign-paint" />
-              <span className="sr-only">Nuvola Pizza</span>
-            </h1>
-            <p className="sign-sub caps">Biga pizza</p>
+          <div className="street-top">
+            <div className="sign">
+              <Cloud className="sign-cloud" />
+              <h1 className="sign-word">
+                <Wordmark className="sign-paint" />
+                <span className="sr-only">Nuvola Pizza</span>
+              </h1>
+              <p className="sign-sub caps">Biga pizza</p>
+            </div>
+            <p className="street-line lede">
+              <strong>{GROUP.hero.line}</strong> {GROUP.hero.sub}
+            </p>
           </div>
-          <p className="street-line lede">
-            <strong>{GROUP.hero.line}</strong> {GROUP.hero.sub}
-          </p>
           <h2 id="street-title" className="sr-only">
             Choose your Nuvola
           </h2>

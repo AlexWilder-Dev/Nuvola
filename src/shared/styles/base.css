@@ -166,12 +166,15 @@ main:focus {
 }
 
 /* ── Type ── */
+/* Headings. Each pizzeria re-tunes these: the main site and Brixton set them
+   condensed like the Market Row fascia, Croydon in the heavy sans of its menu,
+   Crystal Palace in the broad serif of its own. */
 .display {
-  font-family: var(--serif);
-  font-stretch: 58%;
-  font-weight: 780;
-  line-height: 0.96;
-  letter-spacing: -0.005em;
+  font-family: var(--display-font, var(--serif));
+  font-stretch: var(--display-stretch, 58%);
+  font-weight: var(--display-weight, 780);
+  line-height: var(--display-leading, 0.96);
+  letter-spacing: var(--display-tracking, -0.005em);
   text-wrap: balance;
 }
 

@@ -119,7 +119,7 @@ export function rows(hours: Hours): Row[] {
     const span = ORDER.slice(start, i)
     const h = hours[span[0]]
     out.push({
-      days: span.length === 7 ? 'Every day' : span.length > 1 ? `${span[0]} – ${span[span.length - 1]}` : span[0],
+      days: span.length === 7 ? 'Every day' : span.length > 1 ? `${span[0].slice(0, 3)} – ${span[span.length - 1].slice(0, 3)}` : span[0],
       time: h ? range(h) : 'Closed',
       closed: !h,
       includes: span,

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Makes the two font files in src/assets/fonts from the npm packages (both SIL Open Font License):
 # Roboto Serif (headings), kept to the widths and weights the sites use, and Figtree (text).
-# Only the Latin characters the sites need are kept. Needs fonttools and brotli:
+# Only the Latin characters the sites need are kept. Needs the two font packages, fonttools and brotli:
+#   npm i --no-save @fontsource-variable/roboto-serif @fontsource-variable/figtree
 #   pip install fonttools brotli && sh scripts/fonts.sh
 set -e
 U="U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+20AC,U+2212,U+2190-2193,U+2197"

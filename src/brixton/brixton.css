@@ -1,0 +1,19 @@
+/* Nuvola Brixton: the white fascia with its sky-blue lettering, and the watercolour-blue menus. */
+:root[data-site='brixton'] {
+  --sign: #fbfaf5;
+  --sign-word: var(--sky);
+  --sign-sub: var(--blue);
+  --hero-focus: 50% 64%;
+}
+
+/* the menu sheet: pale watercolour blue, as printed */
+.menu-page {
+  background:
+    radial-gradient(120% 50% at 0% 0%, rgb(255 255 255 / 0.6), transparent 60%),
+    radial-gradient(90% 40% at 100% 100%, rgb(120 182 226 / 0.34), transparent 70%),
+    var(--sheet);
+}
+
+.menu-jumps {
+  background: #d8ebf7;
+}

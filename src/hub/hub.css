@@ -1,0 +1,951 @@
+/* The main Nuvola site: the sign, a door into each pizzeria, and the dough. */
+
+/* ── The sign and the three doors ── */
+.street {
+  padding: clamp(14px, 3vw, 36px) 0 clamp(40px, 7vw, 88px);
+}
+
+.sign {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  padding-top: clamp(22px, 5vw, 52px);
+}
+
+.sign-word {
+  color: var(--sky);
+  line-height: 0;
+}
+
+/* painted on, left to right, the way a sign-writer would */
+.sign-paint {
+  animation: paint 1.15s cubic-bezier(0.62, 0.02, 0.3, 1) 0.1s both;
+}
+
+@keyframes paint {
+  from {
+    clip-path: inset(-2% 100% -2% 0);
+  }
+  to {
+    clip-path: inset(-2% -1% -2% 0);
+  }
+}
+
+.sign-sub {
+  justify-self: end;
+  margin-top: clamp(8px, 1.4vw, 18px);
+  color: var(--blue);
+  font-size: clamp(0.75rem, 1.9vw, 1.5rem);
+  letter-spacing: 0.34em;
+  animation: settle 0.7s var(--ease) 1s both;
+}
+
+.sign-cloud {
+  position: absolute;
+  /* behind the lettering, so it drifts past the top of the A */
+  z-index: -1;
+  top: 0;
+  right: 3%;
+  width: clamp(72px, 19vw, 170px);
+  animation:
+    settle 0.9s var(--ease) 0.5s both,
+    drift 16s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -22px 4px;
+  }
+}
+
+.street-line {
+  margin: clamp(10px, 2vw, 22px) 0 clamp(16px, 2.6vw, 34px);
+  max-width: 40em;
+  color: var(--ink-2);
+}
+
+.street-line strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+@media (max-width: 599px) {
+  .street-line {
+    font-size: 1rem;
+  }
+}
+
+/* ── The dough ── */
+.dough {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(56px, 9vw, 112px);
+}
+
+.dough-intro {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(28px, 5vw, 56px);
+}
+
+.dough-intro .caps {
+  color: var(--blue);
+}
+
+.dough-intro h2 {
+  font-size: clamp(3rem, 11.5vw, 7rem);
+  color: var(--cobalt);
+}
+
+.dough-source {
+  padding-block: 18px clamp(40px, 7vw, 80px);
+  font-size: 0.875rem;
+}
+
+/* As a page (no scripts, or less motion asked for): four steps beside the finished picture. */
+.dough-grid {
+  display: grid;
+  gap: 28px;
+}
+
+.dough-ticks {
+  display: none;
+}
+
+.dough-steps {
+  display: grid;
+  gap: 26px;
+}
+
+.dough-step .caps {
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+
+.dough-step h3 {
+  font-size: clamp(2rem, 7.6vw, 3.25rem);
+  margin-bottom: 8px;
+}
+
+.dough-step p:last-child {
+  max-width: 32em;
+}
+
+.dough-art {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 440px);
+  aspect-ratio: 600 / 700;
+}
+
+.dough-svg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  width: 100%;
+  overflow: visible;
+}
+
+.dough-bench {
+  stroke: var(--ink-2);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.dough-flour circle {
+  fill: var(--ink-2);
+}
+
+.dough-flour,
+.dough-bubbles,
+.dough-blobs {
+  opacity: 0;
+}
+
+.blob {
+  fill: #5b7fa3;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.blob--b {
+  transform-origin: 0 0;
+}
+
+.dough-bubbles circle {
+  fill: rgb(255 255 255 / 0.5);
+  stroke: #c4a770;
+  stroke-width: 2;
+}
+
+.dough-pizza {
+  position: absolute;
+  left: 15%;
+  top: 37%;
+  z-index: 1;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 26px 44px -22px rgb(8 20 34 / 0.6);
+}
+
+.dough-pizza .photo,
+.dough-pizza img {
+  width: 100%;
+  height: 100%;
+}
+
+.dough-clock {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .dough-grid {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    column-gap: 64px;
+  }
+}
+
+/* As a sequence: the stage holds still while scrolling runs the animations (Dough.tsx sets how far). */
+@property --cloud-outline {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #0d4a8b;
+}
+
+.seq .dough-track {
+  height: 440vh;
+}
+
+.seq .dough-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* the oven: the lights go down for the last step */
+.seq .dough-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #0c1826;
+  opacity: 0;
+  animation: night 1s linear both paused;
+}
+
+.seq .dough-grid {
+  position: relative;
+  height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  padding-block: 20px 22px;
+  animation: night-ink 1s linear both paused;
+}
+
+.seq .dough-ticks {
+  display: flex;
+  gap: 6px;
+}
+
+.dough-tick {
+  position: relative;
+  flex: 1;
+  padding-top: 9px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dough-tick::before,
+.dough-tick span {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.dough-tick::before {
+  opacity: 0.22;
+}
+
+.dough-tick span {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  /* (longhands: a shorthand with no name is minified away to nothing) */
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.dough-tick--0 span {
+  animation-name: tick-0;
+}
+
+.dough-tick--1 span {
+  animation-name: tick-1;
+}
+
+.dough-tick--2 span {
+  animation-name: tick-2;
+}
+
+.dough-tick--3 span {
+  animation-name: tick-3;
+}
+
+.seq .dough-steps {
+  position: relative;
+  display: block;
+  min-height: clamp(9.5rem, 30svh, 15rem);
+}
+
+.seq .dough-step {
+  position: absolute;
+  inset: 0 0 auto 0;
+  opacity: 0;
+  /* (longhands: a shorthand with no name is minified away to nothing) */
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.seq .dough-step .caps {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.seq .dough-step--0 {
+  animation-name: step-0;
+}
+
+.seq .dough-step--1 {
+  animation-name: step-1;
+}
+
+.seq .dough-step--2 {
+  animation-name: step-2;
+}
+
+.seq .dough-step--3 {
+  animation-name: step-3;
+}
+
+.seq .dough-art {
+  align-self: center;
+  width: auto;
+  /* as tall as the stage allows, and never wider than the page */
+  height: min(100%, calc((100vw - 2 * var(--gutter)) * 1.166), 640px);
+}
+
+.seq .dough-svg {
+  animation: lift 1s linear both paused;
+}
+
+.seq .dough-bench {
+  animation: bench 1s linear both paused;
+}
+
+.seq .dough-flour {
+  animation: flour 1s linear both paused;
+}
+
+.seq .dough-bubbles {
+  animation: bubbles 1s linear both paused;
+}
+
+.seq .dough-blobs {
+  animation: blobs 1s linear both paused;
+}
+
+.seq .blob {
+  /* (longhands: a shorthand with no name is minified away to nothing) */
+  animation-duration: 1s;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-play-state: paused;
+}
+
+.seq .blob--l {
+  animation-name: blob-l, dough-colour;
+}
+
+.seq .blob--m {
+  animation-name: blob-m, dough-colour;
+}
+
+.seq .blob--r {
+  animation-name: blob-r, dough-colour;
+}
+
+.seq .blob--b {
+  animation-name: blob-b, dough-colour;
+}
+
+.seq .dough-cloud {
+  animation: cloud-in 1s linear both paused;
+}
+
+.seq .dough-pizza {
+  animation: pizza 1s linear both paused;
+}
+
+.seq .dough-clock {
+  position: absolute;
+  top: 2%;
+  right: 0;
+  z-index: 3;
+  display: grid;
+  justify-items: end;
+  animation: clock 1s linear both paused;
+}
+
+.dough-clock-n {
+  font-family: var(--serif);
+  font-stretch: 56%;
+  font-weight: 800;
+  font-size: clamp(3.4rem, 15vw, 6.5rem);
+  line-height: 0.82;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes step-0 {
+  0%,
+  21% {
+    opacity: 1;
+    transform: none;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes step-1 {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  28%,
+  46% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes step-2 {
+  0%,
+  49% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  53%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  74%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes step-3 {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  79%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tick-0 {
+  0% {
+    transform: scaleX(0);
+  }
+  25%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tick-1 {
+  0%,
+  25% {
+    transform: scaleX(0);
+  }
+  50%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tick-2 {
+  0%,
+  50% {
+    transform: scaleX(0);
+  }
+  74%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tick-3 {
+  0%,
+  74% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/* the lump on the bench, proved, then spread into the cloud's three lobes */
+@keyframes blob-l {
+  0%,
+  5% {
+    transform: translate(134px, 54px) scale(0.43);
+  }
+  24% {
+    transform: translate(127px, 50px) scale(0.47);
+  }
+  47% {
+    transform: translate(101px, 33px) scale(0.63);
+  }
+  52% {
+    transform: translate(101px, 33px) scale(0.63);
+  }
+  65%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes blob-m {
+  0%,
+  5% {
+    transform: translate(0, 84px) scale(0.486);
+  }
+  24% {
+    transform: translate(0, 78px) scale(0.525);
+  }
+  47% {
+    transform: translate(0, 44px) scale(0.783);
+  }
+  52% {
+    transform: translate(0, 44px) scale(0.783);
+  }
+  65%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes blob-r {
+  0%,
+  5% {
+    transform: translate(-144px, 39px) scale(0.506);
+  }
+  24% {
+    transform: translate(-136px, 36px) scale(0.545);
+  }
+  47% {
+    transform: translate(-111px, 18px) scale(0.741);
+  }
+  52% {
+    transform: translate(-111px, 18px) scale(0.741);
+  }
+  65%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes blob-b {
+  0%,
+  5% {
+    transform: translate(179px, 48px) scale(0.306, 0.514);
+  }
+  24% {
+    transform: translate(172px, 45px) scale(0.334, 0.55);
+  }
+  47% {
+    transform: translate(132px, 18px) scale(0.483, 0.8);
+  }
+  52% {
+    transform: translate(132px, 18px) scale(0.483, 0.8);
+  }
+  65%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes dough-colour {
+  0% {
+    fill: #dcc48c;
+  }
+  47% {
+    fill: #e8d7ae;
+  }
+  58% {
+    fill: #d3d2cb;
+  }
+  67%,
+  100% {
+    fill: #5b7fa3;
+  }
+}
+
+@keyframes blobs {
+  0%,
+  66% {
+    opacity: 1;
+  }
+  71%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes cloud-in {
+  0%,
+  62% {
+    opacity: 0;
+    --cloud-outline: #0d4a8b;
+  }
+  69%,
+  74% {
+    opacity: 1;
+    --cloud-outline: #0d4a8b;
+  }
+  84%,
+  100% {
+    opacity: 1;
+    --cloud-outline: #6fb1e4;
+  }
+}
+
+@keyframes bench {
+  0%,
+  48% {
+    opacity: 0.55;
+  }
+  57%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flour {
+  0%,
+  14% {
+    opacity: 0.4;
+  }
+  26%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes bubbles {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  38%,
+  47% {
+    opacity: 1;
+    transform: none;
+  }
+  56%,
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes lift {
+  0%,
+  72% {
+    transform: translateY(58%);
+  }
+  87%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes pizza {
+  0%,
+  76% {
+    opacity: 0;
+    transform: translateY(16%) scale(0.8) rotate(-80deg);
+  }
+  84% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes clock {
+  0%,
+  3% {
+    opacity: 0;
+  }
+  8%,
+  68% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes night {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  82%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes night-ink {
+  0%,
+  72% {
+    color: #15263a;
+  }
+  80%,
+  100% {
+    color: #f3f0e8;
+  }
+}
+
+@media (min-width: 900px) {
+  .seq .dough-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 64px;
+    padding-block: 28px 36px;
+  }
+
+  .seq .dough-ticks {
+    grid-column: 1 / -1;
+  }
+
+  .seq .dough-steps {
+    min-height: 19rem;
+  }
+
+  .seq .dough-step h3 {
+    font-size: clamp(3rem, 5.4vw, 5rem);
+  }
+
+  .seq .dough-step p:last-child {
+    font-size: 1.25rem;
+  }
+
+  .seq .dough-art {
+    justify-self: center;
+    height: min(100%, 680px);
+  }
+}
+
+/* ── Fatjon ── */
+.people-grid {
+  display: grid;
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.person {
+  display: grid;
+  gap: 22px;
+}
+
+.person-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+}
+
+.person-photo img {
+  object-position: 45% 30%;
+}
+
+.person-text {
+  display: grid;
+  align-content: center;
+  gap: 14px;
+}
+
+.person-text .caps {
+  color: var(--blue);
+}
+
+.person-text h2 {
+  font-size: clamp(4rem, 17vw, 8.5rem);
+  color: var(--cobalt);
+}
+
+.person-quote {
+  font-size: clamp(1.7rem, 5.6vw, 2.6rem);
+  font-stretch: 68%;
+  font-weight: 640;
+  color: var(--tomato-ink);
+}
+
+.person-source {
+  font-size: 0.875rem;
+}
+
+.press {
+  padding: clamp(24px, 4vw, 44px);
+  border-radius: 8px;
+  background: var(--cobalt);
+  color: #fff;
+  --focus: #fff;
+}
+
+.press blockquote {
+  font-size: clamp(1.9rem, 6.4vw, 3.6rem);
+  font-stretch: 64%;
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.press figcaption {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .person {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+  }
+}
+
+/* ── Which Nuvola? ── */
+.board-scroll {
+  overflow-x: auto;
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+}
+
+.board {
+  width: 100%;
+  min-width: 520px;
+}
+
+.board th,
+.board td {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.board thead th {
+  font-family: var(--serif);
+  font-stretch: 60%;
+  font-weight: 760;
+  font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  line-height: 1;
+  color: var(--cobalt);
+  border-bottom: 2px solid var(--cobalt);
+}
+
+.board thead a {
+  text-decoration: none;
+}
+
+.board thead a:hover {
+  text-decoration: underline;
+}
+
+.board tbody th {
+  text-align: left;
+  font-weight: 600;
+  padding-left: 0;
+}
+
+.board td {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.board .is-yes .icon {
+  margin-inline: auto;
+  width: 1.4em;
+  height: 1.4em;
+  color: var(--basil);
+}
+
+.board .is-no {
+  color: var(--ink-2);
+}
+
+.prose-page {
+  min-height: 60vh;
+}
+
+/* wide screens: the sign on the left, what Nuvola is beside it, and all three doors in view */
+@media (min-width: 900px) {
+  .street-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(32px, 5vw, 80px);
+    margin-bottom: clamp(20px, 2.6vw, 36px);
+  }
+
+  .street-line {
+    margin: 0 0 0.4em;
+  }
+}
