@@ -55,6 +55,8 @@ The first demo (October 2026) was a single page that switched between Brixton an
 | Blocking time | 360 ms | 210 ms | 40–70 ms |
 | Layout shift | 0 | 0 | 0 |
 
+Measured on the built pages served locally. On the live site (11 December, five pages: the four home pages and the Crystal Palace menu) performance was 99–100, accessibility 100 and best practices 100; the search score is held at 66 only by the deliberate `noindex`.
+
 What changed: pages arrive as finished HTML with their styles inside them; the first photo is announced in the page head in a size chosen for the screen (AVIF, with WebP behind it); fonts are two small variable files; the script (which used to be 463 KB before anything showed) is fetched only after the first screen has been painted, and the animation code after that.
 
 ### Design rules
@@ -77,7 +79,7 @@ What changed: pages arrive as finished HTML with their styles inside them; the f
 ## Checks run on the rebuild
 
 - `npm run check`: 3 pizzerias, 160 menu items, every photo present.
-- axe (WCAG 2.1 A and AA rules) on all nine pages at 390×844 and 1440×900.
+- axe (WCAG 2.1 A and AA rules) on all nine pages at 390×844 and 1440×900, and again on the live pages.
 - Lighthouse on all nine pages, phone and desktop.
 - By hand, in a browser: old `#/croydon` link with a `?v=` tag lands on the Croydon site and pings once; a pizza opens, traps focus, closes on Escape and returns focus; moving between pages updates the title and canonical address; the list of pizzerias shows live open/closed and closes on Escape; "Your usual" appears on the main site after a visit to a pizzeria; no console errors; nothing is redrawn when the script takes over a page.
 - Without JavaScript, and with reduced motion.
