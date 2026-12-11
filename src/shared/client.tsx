@@ -22,12 +22,8 @@ export function mount(site: SiteId, App: ComponentType) {
       </BrowserRouter>
     </StrictMode>
   )
-  const start = () => {
-    // the dev server sends an empty page; built pages arrive drawn
-    if (root.firstElementChild && !root.hasAttribute('data-fresh')) hydrateRoot(root, app)
-    else createRoot(root).render(app)
-  }
-  // the browser paints the prerendered page first, then React takes it over
-  if (document.visibilityState === 'visible') requestAnimationFrame(() => setTimeout(start, 0))
-  else start()
+  // The dev server sends an empty page. Built pages arrive drawn, and this script is only
+  // fetched once their first screen has been painted (scripts/prerender.mjs).
+  if (root.firstElementChild && !root.hasAttribute('data-fresh')) hydrateRoot(root, app)
+  else createRoot(root).render(app)
 }

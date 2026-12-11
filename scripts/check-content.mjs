@@ -24,7 +24,8 @@ function pages(where, list) {
   for (const p of list ?? []) {
     if (!/^\/([a-z-]+\/)*$/.test(p.path)) bad(where, `page path "${p.path}" must start and end with a slash`)
     if (!text(p.title) || p.title.length > 70) bad(where, `${p.path}: the title should be 1–70 characters`)
-    if (!text(p.description) || p.description.length < 50 || p.description.length > 200) bad(where, `${p.path}: the description should be 50–200 characters (it is ${p.description?.length})`)
+    if (!text(p.description) || p.description.length < 50 || p.description.length > 200)
+      bad(where, `${p.path}: the description should be 50–200 characters (it is ${p.description?.length})`)
   }
 }
 
@@ -52,7 +53,8 @@ for (const [id, v] of venues) {
   action(`${id} primary action`, v.actions?.primary)
   action(`${id} secondary action`, v.actions?.secondary)
   for (const row of group.board) if (!(row.key in v.board)) bad(id, `board is missing "${row.key}"`)
-  if (v.rating && (!/^\d\.\d$/.test(v.rating.score) || !Number.isInteger(v.rating.count) || !link(v.rating.url))) bad(id, 'rating needs score like "4.8", a whole count and an https link')
+  if (v.rating && (!/^\d\.\d$/.test(v.rating.score) || !Number.isInteger(v.rating.count) || !link(v.rating.url)))
+    bad(id, 'rating needs score like "4.8", a whole count and an https link')
   for (const r of v.reviews) if (!text(r.text) || !text(r.author) || !text(r.source)) bad(id, 'every review needs text, author and source')
   for (const o of v.offers) {
     if (!text(o.when) || !text(o.title) || !text(o.body)) bad(id, `offer "${o.id}" needs when, title and body`)
@@ -72,7 +74,8 @@ for (const [id, v] of venues) {
         const where = `${id} menu › ${s.title} › ${i.name}`
         if (!text(i.name)) bad(where, 'name is missing')
         if (!price(i.price)) bad(where, `price "${i.price}" should look like 9.95 (several sizes: "7.50 / 9.50 / 28.00")`)
-        if (s.sizes && i.price.split(' / ').length !== s.sizes.length) bad(where, `has ${i.price.split(' / ').length} prices for ${s.sizes.length} sizes`)
+        if (s.sizes && i.price.split(' / ').length !== s.sizes.length)
+          bad(where, `has ${i.price.split(' / ').length} prices for ${s.sizes.length} sizes`)
         if (i.description && /\.$/.test(i.description)) bad(where, 'the description should not end with a full stop')
         if (i.photo) photo(where, i.photo)
         if (names.has(s.id + i.name)) bad(where, 'is listed twice in its section')
@@ -84,7 +87,8 @@ for (const [id, v] of venues) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(v.menu.checked)) bad(id, 'menu.checked should be YYYY-MM-DD')
   if (v.delivery) {
     v.delivery.links.forEach((l) => action(`${id} delivery`, l))
-    for (const b of v.delivery.bundles) if (!price(b.price) || !text(b.name) || !text(b.contents)) bad(id, `bundle "${b.name}" needs a name, a price like 42.00 and contents`)
+    for (const b of v.delivery.bundles)
+      if (!price(b.price) || !text(b.name) || !text(b.contents)) bad(id, `bundle "${b.name}" needs a name, a price like 42.00 and contents`)
     for (const i of v.delivery.vegan?.items ?? []) if (!price(i.price)) bad(id, `vegan "${i.name}": price "${i.price}"`)
   }
   photo(`${id} photos.hero`, v.photos.hero)

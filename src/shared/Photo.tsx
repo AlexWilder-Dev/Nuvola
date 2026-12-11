@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { ALT } from './alt'
-import { media, src, srcSet, type PhotoName } from './media'
+import { media, shown, src, srcSet, type PhotoName } from './media'
 
 interface Props {
   name: PhotoName
@@ -18,7 +18,7 @@ interface Props {
 }
 
 /** A photo as AVIF where the browser shows it and WebP otherwise, sized for the screen. */
-export function Photo({ name, sizes = '(max-width: 760px) 100vw, 50vw', className = '', eager, priority, alt, position, style }: Props) {
+export function Photo({ name, sizes = shown(100, '50vw'), className = '', eager, priority, alt, position, style }: Props) {
   const m = media[name]
   return (
     <picture className={`photo ${className}`} style={{ '--tone': m.tone, ...style } as CSSProperties}>

@@ -10,10 +10,12 @@ export function Footer({ here }: { here: SiteId }) {
   return (
     <footer className="footer">
       <div className="wrap footer-top">
-        <a className="footer-brand" href={sitePath('hub')} aria-label="Nuvola Pizza, main site">
+        <a className="footer-brand" href={sitePath('hub')}>
           <Mural />
           <Wordmark />
+          <span className="sr-only">Nuvola</span>
           <span className="caps">Biga pizza</span>
+          <span className="sr-only">: all three pizzerias</span>
         </a>
         <ul className="footer-venues">
           {VENUE_LIST.map((v) => (
@@ -32,7 +34,10 @@ export function Footer({ here }: { here: SiteId }) {
                 <a href={sitePath(v.id, 'menu/')}>Menu</a>
                 <a href={v.actions.primary.href} target="_blank" rel="noopener">
                   {v.actions.primary.label}
-                  <span className="sr-only"> at {v.name} (opens {v.actions.primary.via} in a new tab)</span>
+                  <span className="sr-only">
+                    {' '}
+                    at {v.name} (opens {v.actions.primary.via} in a new tab)
+                  </span>
                 </a>
               </p>
             </li>

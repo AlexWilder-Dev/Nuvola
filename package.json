@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "check": "node scripts/check-content.mjs",
     "media": "node scripts/media.mjs",
-    "og": "node scripts/og.mjs"
+    "og": "node scripts/og.mjs",
+    "sign": "node scripts/sign.mjs"
   },
   "dependencies": {
     "framer-motion": "14.3.0",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@fontsource/figtree": "^5.3.0",
+    "@fontsource/limelight": "^5.3.1",
     "@types/node": "^22.20.5",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",

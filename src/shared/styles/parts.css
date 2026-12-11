@@ -98,23 +98,18 @@
   letter-spacing: 0.02em;
 }
 
-.shopsign--crystal-palace {
-  font-family: 'Nuvola Deco', var(--serif);
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
 .shopsign--crystal-palace .shopsign-main {
   font-size: 1.12em;
-  letter-spacing: 0.05em;
-  /* the fascia's letters stand taller and closer than the typeface's own */
-  transform: scaleX(0.86);
-  transform-origin: 0 50%;
+}
+
+/* the capitals are three-quarters of the type size they were set at */
+.shopsign--crystal-palace .wordmark {
+  display: block;
+  height: 0.74em;
 }
 
 .shopsign--crystal-palace .shopsign-side {
   font-size: 0.42em;
-  letter-spacing: 0.1em;
 }
 
 /* Friends sharing a pizza under the clouds, in the current text colour */
@@ -130,8 +125,10 @@
    Each wears its own sign: Brixton's white fascia with sky lettering,
    Croydon's black unit with its numbers. */
 .door {
+  /* the signs keep their own colours on every site */
   --door-sign: #fff;
-  --door-word: var(--sky);
+  --door-word: #4a8fc4;
+  --door-sub: #2a6aa0;
   --door-edge: var(--line);
   position: relative;
   display: grid;
@@ -150,21 +147,27 @@
 .door--croydon {
   --door-sign: #000;
   --door-word: #fff;
+  --door-sub: #fff;
 }
 
 .door--crystal-palace {
   --door-sign: #f6edd3;
   --door-word: #27357e;
+  --door-sub: #27357e;
 }
 
 .door-sign {
   grid-area: sign;
+  /* every sign's band is as tall as the tallest lettering, so the doors line up */
+  display: grid;
+  align-items: center;
+  min-height: calc(1em + 19px);
   padding: 9px 12px;
   background: var(--door-sign);
   border-bottom: 1px solid var(--door-edge);
   font-size: 17px;
   --sign-word: var(--door-word);
-  --sign-sub: var(--door-word);
+  --sign-sub: var(--door-sub);
 }
 
 /* a small sign has room for the name only */
@@ -220,10 +223,12 @@
 }
 
 .door-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
   text-decoration: none;
+}
+
+/* the arrow stays beside the last word of the name, however the name wraps */
+.door-last {
+  white-space: nowrap;
 }
 
 /* the whole door is the link, with the buttons kept above it */
@@ -234,8 +239,11 @@
 }
 
 .door-link .icon {
+  display: inline-block;
   width: 0.62em;
   height: 0.62em;
+  margin-left: 0.2em;
+  vertical-align: -0.02em;
   transition: transform 0.3s var(--ease);
 }
 
@@ -305,6 +313,7 @@
   }
 
   .door-sign {
+    min-height: calc(1em + 37px);
     padding: 18px 20px;
     font-size: clamp(26px, 3vw, 40px);
   }
@@ -313,7 +322,8 @@
     justify-content: space-between;
   }
 
-  .door-sign .shopsign--brixton .shopsign-side {
+  .door-sign .shopsign--brixton .shopsign-side,
+  .door-sign .shopsign--crystal-palace .shopsign-side:last-child {
     display: block;
   }
 
@@ -458,8 +468,8 @@
 }
 
 .panel--tomato {
-  background: var(--tomato);
-  border-color: var(--tomato);
+  background: var(--tomato-fill, #bf3027);
+  border-color: var(--tomato-fill, #bf3027);
   color: #fff;
   --accent: #fff;
   --on-accent: var(--tomato-ink);
@@ -482,7 +492,12 @@
 
 .panel-note {
   font-size: 0.875rem;
-  opacity: 0.9;
+  color: var(--ink-2);
+}
+
+.panel--tomato .panel-note,
+.panel--blue .panel-note {
+  color: inherit;
 }
 
 .panel-price {

@@ -59,7 +59,13 @@ export function restaurant(v: Venue, withMenu = false) {
     email: GROUP.email.toLowerCase(),
     servesCuisine: ['Pizza', 'Neapolitan', 'Italian'],
     priceRange: v.seo.priceRange,
-    address: { '@type': 'PostalAddress', streetAddress: v.address.street, addressLocality: v.address.locality, postalCode: v.address.postcode, addressCountry: 'GB' },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: v.address.street,
+      addressLocality: v.address.locality,
+      postalCode: v.address.postcode,
+      addressCountry: 'GB',
+    },
     geo: { '@type': 'GeoCoordinates', latitude: v.geo.lat, longitude: v.geo.lng },
     hasMap: v.mapsUrl,
     openingHoursSpecification: [
@@ -76,14 +82,28 @@ export function restaurant(v: Venue, withMenu = false) {
     hasMenu: withMenu ? v.menu.menus.map((m) => menuData(v, m)) : siteUrl(v.id, 'menu/'),
     parentOrganization: { '@id': ORG_ID },
     potentialAction: [
-      ...(reserve ? [{ '@type': 'ReserveAction', target: reserve.href, result: { '@type': 'FoodEstablishmentReservation', name: 'Table at ' + SITES[v.id].name } }] : []),
-      ...(order ? [{ '@type': 'OrderAction', target: order.href, deliveryMethod: ['http://purl.org/goodrelations/v1#DeliveryModePickUp'] }] : []),
+      ...(reserve
+        ? [
+            {
+              '@type': 'ReserveAction',
+              target: reserve.href,
+              result: { '@type': 'FoodEstablishmentReservation', name: 'Table at ' + SITES[v.id].name },
+            },
+          ]
+        : []),
+      ...(order
+        ? [{ '@type': 'OrderAction', target: order.href, deliveryMethod: ['http://purl.org/goodrelations/v1#DeliveryModePickUp'] }]
+        : []),
     ],
   }
 }
 
 export function breadcrumbs(v: Venue, trail: { name: string; path: string }[]) {
-  const items = [{ name: GROUP.name, url: siteUrl('hub') }, { name: v.name, url: siteUrl(v.id) }, ...trail.map((t) => ({ name: t.name, url: siteUrl(v.id, t.path) }))]
+  const items = [
+    { name: GROUP.name, url: siteUrl('hub') },
+    { name: v.name, url: siteUrl(v.id) },
+    ...trail.map((t) => ({ name: t.name, url: siteUrl(v.id, t.path) })),
+  ]
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

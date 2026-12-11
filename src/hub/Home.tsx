@@ -5,6 +5,7 @@ import { useUsual } from '../shared/hooks'
 import { Tick } from '../shared/Icons'
 import { Rating } from '../shared/parts'
 import { Photo } from '../shared/Photo'
+import { shown } from '../shared/media'
 import { sitePath } from '../shared/sites'
 import { Dough } from './Dough'
 
@@ -32,7 +33,14 @@ export function Home() {
           </h2>
           <div className="doors">
             {VENUE_LIST.map((v, i) => (
-              <Door key={v.id} venue={v} index={i} usual={usual === v.id} sizes="(max-width: 899px) 34vw, (max-width: 1320px) 31vw, 400px" />
+              <Door
+                key={v.id}
+                venue={v}
+                index={i}
+                usual={usual === v.id}
+                sizes={shown(34, '(max-width: 1320px) 31vw, 400px')}
+                eager={i === 0}
+              />
             ))}
           </div>
         </div>
@@ -44,7 +52,7 @@ export function Home() {
         <div className="wrap people-grid">
           {GROUP.people.map((p) => (
             <article key={p.name} className="person">
-              {p.photo && <Photo name={p.photo} className="person-photo rise" sizes="(max-width: 899px) 100vw, 560px" />}
+              {p.photo && <Photo name={p.photo} className="person-photo rise" sizes={shown(100, '560px')} />}
               <div className="person-text">
                 <p className="caps">{p.role}</p>
                 <h2 id="people-title" className="display prove">
@@ -85,7 +93,7 @@ export function Home() {
               Which Nuvola?
             </h2>
           </div>
-          <div className="board-scroll" tabIndex={0} role="region" aria-labelledby="which-title">
+          <div className="board-scroll" tabIndex={0} role="group" aria-label="The three pizzerias compared. Scroll sideways for more">
             <table className="board">
               <thead>
                 <tr>

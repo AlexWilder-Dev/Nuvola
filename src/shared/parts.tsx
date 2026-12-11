@@ -29,9 +29,28 @@ export function StatusLine({ venue, className = '' }: { venue: Venue; className?
 }
 
 /** A button that hands over to where the booking or order really happens. */
-export function ActionButton({ action, variant = 'solid', small, wide, short, children }: { action: Action; variant?: 'solid' | 'line'; small?: boolean; wide?: boolean; short?: boolean; children?: ReactNode }) {
+export function ActionButton({
+  action,
+  variant = 'solid',
+  small,
+  wide,
+  short,
+  children,
+}: {
+  action: Action
+  variant?: 'solid' | 'line'
+  small?: boolean
+  wide?: boolean
+  short?: boolean
+  children?: ReactNode
+}) {
   return (
-    <a className={`btn ${variant === 'line' ? 'btn--line' : ''} ${small ? 'btn--small' : ''} ${wide ? 'btn--wide' : ''}`} href={action.href} target="_blank" rel="noopener">
+    <a
+      className={`btn ${variant === 'line' ? 'btn--line' : ''} ${small ? 'btn--small' : ''} ${wide ? 'btn--wide' : ''}`}
+      href={action.href}
+      target="_blank"
+      rel="noopener"
+    >
       <span>
         {children ?? (short ? action.short : action.label)}
         {!short && !small && <small>{action.via}</small>}

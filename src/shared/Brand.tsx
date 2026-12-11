@@ -4,7 +4,8 @@ import { asset } from './sites'
 
 /* Nuvola's own marks. The NUVOLA lettering is traced from the fascia on Market Row,
    the cloud from the mural inside, and Croydon's NUVOLA PIZZA from the sign over
-   unit 38. Each is drawn once per page (Sprite) and reused wherever it appears. */
+   unit 38. Crystal Palace's Art Deco capitals are set in the nearest free face and kept
+   as outlines (scripts/sign.mjs). Each is drawn once per page (Sprite) and reused. */
 
 export function Sprite() {
   return (
@@ -19,6 +20,12 @@ export function Sprite() {
       <symbol id="nuvola-croydon" viewBox={brand.croydonSign.viewBox}>
         <path fillRule="evenodd" d={brand.croydonSign.d} />
       </symbol>
+      <symbol id="nuvola-palace" viewBox={brand.palaceSign.viewBox}>
+        <path d={brand.palaceSign.d} />
+      </symbol>
+      <symbol id="nuvola-palace-side" viewBox={brand.palaceSide.viewBox}>
+        <path d={brand.palaceSide.d} />
+      </symbol>
     </svg>
   )
 }
@@ -31,6 +38,17 @@ const size = (viewBox: string) => {
 const WORD = size(brand.wordmark.viewBox)
 const CLOUD = size(brand.cloud.viewBox)
 const CROYDON = size(brand.croydonSign.viewBox)
+const PALACE = size(brand.palaceSign.viewBox)
+const PALACE_SIDE = size(brand.palaceSide.viewBox)
+
+/** One of the marks above, by the id it has in the Sprite. */
+function Lettering({ id, w, h }: { id: string; w: number; h: number }) {
+  return (
+    <svg className="wordmark" viewBox={`0 0 ${w} ${h}`} focusable="false">
+      <use href={`#${id}`} width={w} height={h} />
+    </svg>
+  )
+}
 
 /** The NUVOLA lettering from Market Row, in the current text colour. */
 export function Wordmark({ className = '' }: { className?: string }) {
@@ -52,7 +70,17 @@ export function Cloud({ className = '' }: { className?: string }) {
 
 /** The woodcut pizza from under the cloud in the mural. */
 export function MuralPizza({ className = '' }: { className?: string }) {
-  return <img className={`mural-pizza ${className}`} src={asset('brand/pizza.svg')} alt="" width="864" height="692" loading="lazy" decoding="async" />
+  return (
+    <img
+      className={`mural-pizza ${className}`}
+      src={asset('brand/pizza.svg')}
+      alt=""
+      width="864"
+      height="692"
+      loading="lazy"
+      decoding="async"
+    />
+  )
 }
 
 /** Cloud over pizza, as painted on the wall at Brixton. */
@@ -67,7 +95,13 @@ export function Mural({ className = '' }: { className?: string }) {
 
 /** Friends sharing a pizza under the clouds: the drawing on the Crystal Palace menus. Takes the current text colour. */
 export function Friends({ className = '' }: { className?: string }) {
-  return <span className={`friends ${className}`} aria-hidden="true" style={{ '--friends': `url(${asset('brand/friends.svg')})` } as React.CSSProperties} />
+  return (
+    <span
+      className={`friends ${className}`}
+      aria-hidden="true"
+      style={{ '--friends': `url(${asset('brand/friends.svg')})` } as React.CSSProperties}
+    />
+  )
 }
 
 /**
@@ -90,18 +124,22 @@ export function Sign({ id, className = '' }: { id: VenueId; className?: string }
         <>
           <span className="shopsign-side">39</span>
           <span className="shopsign-main">
-            <svg className="wordmark" viewBox={`0 0 ${CROYDON.w} ${CROYDON.h}`} focusable="false">
-              <use href="#nuvola-croydon" width={CROYDON.w} height={CROYDON.h} />
-            </svg>
+            <Lettering id="nuvola-croydon" {...CROYDON} />
           </span>
           <span className="shopsign-side">38</span>
         </>
       )}
       {id === 'crystal-palace' && (
         <>
-          <span className="shopsign-side">Bar Pizzeria</span>
-          <span className="shopsign-main">Nuvola</span>
-          <span className="shopsign-side">Bar Pizzeria</span>
+          <span className="shopsign-side">
+            <Lettering id="nuvola-palace-side" {...PALACE_SIDE} />
+          </span>
+          <span className="shopsign-main">
+            <Lettering id="nuvola-palace" {...PALACE} />
+          </span>
+          <span className="shopsign-side">
+            <Lettering id="nuvola-palace-side" {...PALACE_SIDE} />
+          </span>
         </>
       )}
     </span>

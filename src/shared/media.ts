@@ -34,6 +34,18 @@ export function srcSet(name: PhotoName, format: Format = 'webp', max = Infinity)
     .join(', ')
 }
 
+/**
+ * How wide a photo is shown, as the browser's `sizes`: `phone` is its share of a phone's
+ * width (in vw, or any CSS length), `wide` its width on larger screens. Phones with very
+ * dense screens are told two-thirds of that: as sharp as the eye can tell on a photo, and
+ * around half the download.
+ */
+export function shown(phone: number | string, wide: string) {
+  const [dense, usual] =
+    typeof phone === 'number' ? [`${Math.round(phone * 0.66)}vw`, `${phone}vw`] : [`calc((${phone}) * 0.66)`, `calc(${phone})`]
+  return `(max-width: 899px) and (min-resolution: 2.5dppx) ${dense}, (max-width: 899px) ${usual}, ${wide}`
+}
+
 /** The same choice as an early fetch, for the photo that fills a first screen. */
 export function preload(name: PhotoName, sizes: string) {
   return { srcset: srcSet(name, 'avif'), sizes }

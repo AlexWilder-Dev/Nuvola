@@ -23,7 +23,15 @@ interface Site {
 }
 
 const LIST: Site[] = [
-  { id: 'hub', app: <HubApp />, pages: GROUP.pages, image: GROUP.seo.image, imageAlt: GROUP.seo.imageAlt, jsonLd: hubJsonLd, hero: () => undefined },
+  {
+    id: 'hub',
+    app: <HubApp />,
+    pages: GROUP.pages,
+    image: GROUP.seo.image,
+    imageAlt: GROUP.seo.imageAlt,
+    jsonLd: hubJsonLd,
+    hero: () => undefined,
+  },
   ...VENUE_IDS.map((id): Site => {
     const v = VENUES[id]
     return {
@@ -59,7 +67,9 @@ export function head(id: SiteId, path: string) {
   const hero = s.hero(path)
   const early = hero ? preload(hero.name, hero.sizes) : undefined
   return (
-    (early ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${early.srcset}" imagesizes="${early.sizes}" fetchpriority="high" />\n    ` : '') +
+    (early
+      ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${early.srcset}" imagesizes="${early.sizes}" fetchpriority="high" />\n    `
+      : '') +
     headTags({
       title: m.title,
       description: m.description,

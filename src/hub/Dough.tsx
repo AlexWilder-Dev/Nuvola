@@ -1,12 +1,33 @@
 import { useEffect, useRef } from 'react'
 import { GROUP } from '../shared/content'
 import { Photo } from '../shared/Photo'
+import { shown } from '../shared/media'
 
 const FLOUR: [number, number, number][] = [
-  [176, 297, 2.5], [204, 312, 2], [398, 300, 2.5], [421, 314, 2], [150, 314, 3], [452, 306, 2], [228, 318, 2], [372, 318, 3], [330, 312, 2], [264, 316, 2],
+  [176, 297, 2.5],
+  [204, 312, 2],
+  [398, 300, 2.5],
+  [421, 314, 2],
+  [150, 314, 3],
+  [452, 306, 2],
+  [228, 318, 2],
+  [372, 318, 3],
+  [330, 312, 2],
+  [264, 316, 2],
 ]
 const BUBBLES: [number, number, number][] = [
-  [247, 268, 9], [286, 236, 14], [328, 262, 8], [356, 234, 12], [300, 284, 7], [232, 240, 7], [270, 198, 8], [322, 190, 11], [372, 272, 7], [214, 278, 5], [300, 166, 7], [344, 290, 5],
+  [247, 268, 9],
+  [286, 236, 14],
+  [328, 262, 8],
+  [356, 234, 12],
+  [300, 284, 7],
+  [232, 240, 7],
+  [270, 198, 8],
+  [322, 190, 11],
+  [372, 272, 7],
+  [214, 278, 5],
+  [300, 166, 7],
+  [344, 290, 5],
 ]
 
 /**
@@ -106,7 +127,7 @@ export function Dough() {
                 <span className="caps">hours</span>
               </p>
               <div className="dough-pizza">
-                <Photo name="pizza-round" alt="" sizes="(max-width: 899px) 62vw, 400px" />
+                <Photo name="pizza-round" alt="" sizes={shown(62, '400px')} />
               </div>
               <svg className="dough-svg" viewBox="0 0 600 330" focusable="false">
                 <line className="dough-bench" x1="96" x2="504" y1="305" y2="305" />

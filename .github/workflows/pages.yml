@@ -30,6 +30,8 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          # optional repository variable: the ntfy.sh topic that hears when a preview link is opened
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

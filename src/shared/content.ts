@@ -131,8 +131,21 @@ export interface Venue {
   special?: { name: string; description: string; price?: string; week?: string }
   /** for a place that works differently from a restaurant: the steps, in order */
   how?: { title: string; kicker: string; steps: string[] }
-  menu: { intro: string; note?: string; menus: Menu[]; sources: Source[]; sourceNote?: string; /** YYYY-MM-DD: when the menu was last checked against Nuvola's own */ checked: string }
-  delivery?: { intro: string; links: Action[]; bundles: Bundle[]; /** whose listing the bundles are on */ bundlesFrom?: string; vegan?: { title: string; note?: string; items: MenuItem[] } }
+  menu: {
+    intro: string
+    note?: string
+    menus: Menu[]
+    sources: Source[]
+    sourceNote?: string
+    /** YYYY-MM-DD: when the menu was last checked against Nuvola's own */ checked: string
+  }
+  delivery?: {
+    intro: string
+    links: Action[]
+    bundles: Bundle[]
+    /** whose listing the bundles are on */ bundlesFrom?: string
+    vegan?: { title: string; note?: string; items: MenuItem[] }
+  }
   room: { title: string; body: string[]; photos: PhotoName[] }
   photos: { hero: PhotoName; door: PhotoName }
   seo: { image: string; imageAlt: string; priceRange: string }

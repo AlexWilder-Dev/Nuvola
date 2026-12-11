@@ -11,8 +11,8 @@
     <meta name="theme-color" content="#f3f0e8" />
     <meta name="format-detection" content="telephone=no" />
     <script>
-      // the page is drawn before any script runs; this only marks that scripts work
-      document.documentElement.classList.add('js')
+      // the page is drawn before any script runs; this only marks that the site's script can run here
+      if ('noModule' in HTMLScriptElement.prototype) document.documentElement.classList.add('js')
     </script>
     <noscript>
       <!-- without JavaScript nothing animates in, so show it all -->

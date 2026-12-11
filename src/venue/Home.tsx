@@ -1,3 +1,5 @@
+import { m, useScroll, useTransform } from 'framer-motion'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Friends, Sign } from '../shared/Brand'
 import { GROUP, pounds, VENUE_LIST, type Action, type MenuItem, type Offer } from '../shared/content'
@@ -5,15 +7,21 @@ import { Door } from '../shared/Door'
 import { Arrow, Out, Phone, Pin } from '../shared/Icons'
 import { ActionButton, HoursTable, Rating, StatusLine } from '../shared/parts'
 import { Photo } from '../shared/Photo'
+import { shown } from '../shared/media'
 import { sitePath } from '../shared/sites'
 import { useVenue } from './context'
+import { Plate } from './Plate'
 
 /** how wide the photo on a pizzeria's first screen is shown */
-export const FRONT_SIZES = '(max-width: 899px) 100vw, 54vw'
+export const FRONT_SIZES = shown('100vw - 32px', '54vw')
 
 /** The first screen: the sign over the door, the oven or the room, whether it's open, and the two things you can do. */
 function Front() {
   const v = useVenue()
+  // the photo in the window drifts a little slower than the page, like something seen through glass
+  const win = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: win, offset: ['start start', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '14%'])
   return (
     <section className="front" aria-labelledby="front-title">
       <div className="front-sign">
@@ -22,8 +30,10 @@ function Front() {
         </div>
       </div>
       <div className="wrap front-grid">
-        <div className="front-window">
-          <Photo name={v.photos.hero} priority sizes={FRONT_SIZES} />
+        <div className="front-window" ref={win}>
+          <m.div className="front-glass" style={{ y }}>
+            <Photo name={v.photos.hero} priority sizes={FRONT_SIZES} />
+          </m.div>
         </div>
         <div className="front-info">
           <p className="caps front-kind">{v.kind}</p>
@@ -126,6 +136,7 @@ function Rail() {
     .filter((s) => /pizza/i.test(s.title))
     .flatMap((s) => s.items)
     .filter((i): i is MenuItem & { photo: NonNullable<MenuItem['photo']> } => Boolean(i.photo))
+  const [plated, setPlated] = useState<(typeof pizzas)[number] | null>(null)
   if (pizzas.length < 3) return null
   return (
     <section className="section rail-section" aria-labelledby="rail-title">
@@ -141,13 +152,16 @@ function Rail() {
       <ul className="rail" tabIndex={0} aria-label="Pizzas, scroll sideways for more">
         {pizzas.map((p, i) => (
           <li key={p.name} className="rail-card rise" style={{ '--i': Math.min(i, 5) } as React.CSSProperties}>
-            <Photo name={p.photo} className="rail-photo" sizes="(max-width: 899px) 66vw, 320px" alt="" eager={i < 2} />
-            <h3 className="rail-name">{p.name}</h3>
-            <p className="rail-price">{pounds(p.price)}</p>
+            <button type="button" className="rail-open" onClick={() => setPlated(p)} aria-haspopup="dialog">
+              <Photo name={p.photo} className="rail-photo" sizes={shown(58, '280px')} alt="" />
+              <span className="rail-name">{p.name}</span>
+              <span className="rail-price">{pounds(p.price)}</span>
+            </button>
             {p.description && <p className="rail-desc">{p.description}</p>}
           </li>
         ))}
       </ul>
+      <Plate pizza={plated} onClose={() => setPlated(null)} />
     </section>
   )
 }
@@ -191,7 +205,13 @@ function Room() {
         {v.room.photos.length > 0 ? (
           <div className="room-photos">
             {v.room.photos.map((name, i) => (
-              <Photo key={name} name={name} className={`room-photo room-photo--${i} rise`} sizes={i === 0 ? '(max-width: 899px) 100vw, 46vw' : '(max-width: 899px) 50vw, 24vw'} style={{ '--i': i } as React.CSSProperties} />
+              <Photo
+                key={name}
+                name={name}
+                className={`room-photo room-photo--${i} rise`}
+                sizes={i === 0 ? shown('100vw - 32px', '46vw') : shown(50, '24vw')}
+                style={{ '--i': i } as React.CSSProperties}
+              />
             ))}
           </div>
         ) : (
@@ -372,7 +392,7 @@ function Others() {
         </div>
         <div className="doors doors--two">
           {VENUE_LIST.filter((o) => o.id !== v.id).map((o, i) => (
-            <Door key={o.id} venue={o} index={i} sizes="(max-width: 899px) 34vw, 46vw" />
+            <Door key={o.id} venue={o} index={i} sizes={shown(34, '46vw')} />
           ))}
         </div>
       </div>

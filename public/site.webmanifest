@@ -1,0 +1,21 @@
+{
+  "name": "Nuvola Pizza",
+  "short_name": "Nuvola",
+  "description": "Biga pizza in Brixton, Croydon and Crystal Palace.",
+  "start_url": "./",
+  "display": "browser",
+  "background_color": "#f3f0e8",
+  "theme_color": "#f3f0e8",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

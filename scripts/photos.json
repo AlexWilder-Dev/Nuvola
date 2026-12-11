@@ -1,6 +1,5 @@
 [
   ["site-hero-image.jpg", "margherita-oven-mouth"],
-  ["site-01.jpg", "brixton-front-day"],
   ["site-02.jpg", "brixton-front-evening"],
   ["site-12.jpg", "brixton-arcade-tables"],
   ["site-03-Bh6_xn1.jpg", "margherita-market-table"],
@@ -9,9 +8,6 @@
   ["site-02-new.jpg", "croydon-pizza-in-the-hall"],
   ["site-chef-fatjon.jpg", "fatjon-stretching-dough"],
   ["google-owner-crystal-palace-oven-margherita.jpg", "crystal-palace-oven-margherita"],
-  ["justeat-brixton-banner-table-spread.jpg", "table-spread"],
-  ["justeat-croydon-banner-table-spread-wide.jpg", "table-spread-wide"],
-  ["google-owner-croydon-six-pizzas.jpg", "six-pizzas"],
   ["justeat-brixton-12-margherita.jpg", "pizza-round", {"crop": [0.131, 0, 0.714, 0.952], "max": 960}],
   ["justeat-brixton-12-margherita.jpg", "pizza-margherita", {"max": 720}],
   ["justeat-brixton-12-pepperoni-and-hot-honey.jpg", "pizza-pepperoni-hot-honey", {"max": 720}],

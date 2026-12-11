@@ -83,7 +83,12 @@ export function status(hours: Hours, exceptions: Exception[], now: LondonNow): S
   if (today && now.minutes >= mins(today[0]) && now.minutes < mins(today[1])) {
     const closing = mins(today[1]) - now.minutes <= 45
     const detail = `until ${clock(today[1])}`
-    return { open: true, word: closing ? 'Closing soon' : 'Open now', detail, label: `${closing ? 'Closing soon' : 'Open now'} · ${detail}` }
+    return {
+      open: true,
+      word: closing ? 'Closing soon' : 'Open now',
+      detail,
+      label: `${closing ? 'Closing soon' : 'Open now'} · ${detail}`,
+    }
   }
   if (today && now.minutes < mins(today[0])) {
     const detail = `opens ${clock(today[0])} today`
@@ -150,7 +155,9 @@ export function coming(exceptions: Exception[], now: LondonNow, withinDays = 45)
 
 /** 2026-12-25 → "Fri 25 Dec" */
 export function shortDate(date: string) {
-  return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(date + 'T12:00:00Z'))
+  return new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(
+    new Date(date + 'T12:00:00Z'),
+  )
 }
 
 /** For schema.org: 08:00 style spans by day. */

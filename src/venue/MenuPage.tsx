@@ -6,7 +6,8 @@ import { Photo } from '../shared/Photo'
 import { useVenue } from './context'
 
 /** 2026-12-10 → 10 December 2026 */
-const checkedOn = (d: string) => new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T12:00:00Z'))
+const checkedOn = (d: string) =>
+  new Intl.DateTimeFormat('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d + 'T12:00:00Z'))
 
 // The looped rule under NUVOLA on the printed Brixton menus.
 const Flourish = () => (
@@ -38,7 +39,12 @@ function Price({ item, sizes }: { item: MenuItem; sizes?: string[] }) {
 function Section({ section, menuId }: { section: MenuSection; menuId: string }) {
   const id = `${menuId}-${section.id}`
   return (
-    <section className={`menu-section ${section.compact ? 'menu-section--compact' : ''}`} id={id} tabIndex={-1} aria-labelledby={`${id}-title`}>
+    <section
+      className={`menu-section ${section.compact ? 'menu-section--compact' : ''}`}
+      id={id}
+      tabIndex={-1}
+      aria-labelledby={`${id}-title`}
+    >
       <h3 className="menu-section-title" id={`${id}-title`}>
         {section.title}
       </h3>

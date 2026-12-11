@@ -10,8 +10,7 @@
 .menu-page {
   background:
     radial-gradient(120% 50% at 0% 0%, rgb(255 255 255 / 0.6), transparent 60%),
-    radial-gradient(90% 40% at 100% 100%, rgb(120 182 226 / 0.34), transparent 70%),
-    var(--sheet);
+    radial-gradient(90% 40% at 100% 100%, rgb(120 182 226 / 0.34), transparent 70%), var(--sheet);
 }
 
 .menu-jumps {

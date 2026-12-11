@@ -3,18 +3,16 @@ import type { PhotoName } from './media'
 /** What each photo shows, for people who can't see it. */
 export const ALT: Record<PhotoName, string> = {
   'margherita-oven-mouth': 'A margherita held up at the mouth of the wood-fired oven at Brixton, the fire burning behind it',
-  'brixton-front-day': 'Nuvola on Market Row: a white shopfront with NUVOLA in sky blue, wooden tables and blue cushions outside',
   'brixton-front-evening': 'Nuvola’s shopfront in the evening, warm light in the windows and tables set outside in the arcade',
   'brixton-arcade-tables': 'Nuvola’s white shopfront under the arcade roof at Brixton Village, every outside table taken',
   'margherita-market-table': 'A margherita on a wooden table in the market, its rim puffed and charred',
   'aubergine-pizza-spritz': 'An aubergine pizza with an Aperol Spritz beside it on a pale wood table',
-  'croydon-unit-38': 'Nuvola’s unit at Boxpark Croydon: a black frame numbered 39 and 38 either side of the NUVOLA PIZZA sign, the oven glowing inside',
+  'croydon-unit-38':
+    'Nuvola’s unit at Boxpark Croydon: a black frame numbered 39 and 38 either side of the NUVOLA PIZZA sign, the oven glowing inside',
   'croydon-pizza-in-the-hall': 'A Nuvola pizza on a table inside Boxpark Croydon, the lights and screens of the hall behind',
   'fatjon-stretching-dough': 'Fatjon stretching a disc of dough in the air beside the oven',
-  'crystal-palace-oven-margherita': 'A margherita on the marble pass at Crystal Palace, in front of the cobalt-blue domed oven with its fire lit',
-  'table-spread': 'A table of Nuvola pizzas from above, with burrata, fries, olives and fried starters between them',
-  'table-spread-wide': 'A table of Nuvola pizzas from above, with burrata, fries, olives and fried starters between them',
-  'six-pizzas': 'Six Nuvola pizzas from above, the middle one with a spiral of pesto and a slice pulled away',
+  'crystal-palace-oven-margherita':
+    'A margherita on the marble pass at Crystal Palace, in front of the cobalt-blue domed oven with its fire lit',
   'pizza-round': 'A Nuvola margherita from above',
   'pizza-margherita': 'Margherita',
   'pizza-pepperoni-hot-honey': 'Pepperoni and hot honey pizza',
