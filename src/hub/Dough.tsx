@@ -1,43 +1,42 @@
 import { useEffect, useRef } from 'react'
+import { Cloud } from '../shared/Brand'
 import { GROUP } from '../shared/content'
 import { Photo } from '../shared/Photo'
 import { shown } from '../shared/media'
 
-const FLOUR: [number, number, number][] = [
-  [176, 297, 2.5],
-  [204, 312, 2],
-  [398, 300, 2.5],
-  [421, 314, 2],
-  [150, 314, 3],
-  [452, 306, 2],
-  [228, 318, 2],
-  [372, 318, 3],
-  [330, 312, 2],
-  [264, 316, 2],
-]
+// where the dough's surface opens up as it proves: [x, y, r] on the 400×260 drawing
 const BUBBLES: [number, number, number][] = [
-  [247, 268, 9],
-  [286, 236, 14],
-  [328, 262, 8],
-  [356, 234, 12],
-  [300, 284, 7],
-  [232, 240, 7],
-  [270, 198, 8],
-  [322, 190, 11],
-  [372, 272, 7],
-  [214, 278, 5],
-  [300, 166, 7],
-  [344, 290, 5],
+  [150, 186, 7],
+  [192, 156, 10],
+  [244, 176, 6],
+  [270, 150, 8],
+  [214, 204, 5],
+  [168, 214, 4],
+  [232, 138, 5],
+  [296, 192, 5],
+  [120, 206, 4],
+  [262, 212, 4],
+]
+const FLOUR: [number, number, number][] = [
+  [70, 232, 2.5],
+  [96, 240, 1.6],
+  [318, 236, 2.2],
+  [344, 242, 1.5],
+  [52, 244, 1.8],
+  [362, 232, 1.6],
+  [120, 246, 1.4],
+  [290, 246, 2],
 ]
 
 /**
- * The dough, told as you scroll: a biga on the bench, about sixty hours of
- * proving, the cloud it's named after, then the pizza out of the oven, which
- * is the mural on the wall at Brixton.
+ * The dough, told as you scroll, on one screen that stays put: a biga on the
+ * floured bench; about sixty hours as it proves and fills with air; the cloud
+ * it's named after; then the oven, and the pizza under the cloud, as painted on
+ * the wall at Brixton. The light changes with each step, from flour to sky to fire.
  *
- * The moves are CSS animations (hub.css), held still; scrolling sets how far
+ * The moves are CSS animations (hub.css) held still; scrolling sets how far
  * through them the page is. Without scripts, or for anyone who has asked for
- * less motion, the four steps simply read down the page beside the finished picture.
+ * less motion, the four steps read down the page beside the finished picture.
  */
 export function Dough() {
   const track = useRef<HTMLDivElement>(null)
@@ -59,7 +58,8 @@ export function Dough() {
       const r = el.getBoundingClientRect()
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - window.innerHeight)))
       for (const a of anims) a.currentTime = p * 1000
-      if (count.current) count.current.textContent = String(Math.round(d.hours * Math.min(1, Math.max(0, (p - 0.04) / 0.6))))
+      // the hours run while the dough proves (the first half of the scroll)
+      if (count.current) count.current.textContent = String(Math.round(d.hours * Math.min(1, Math.max(0, (p - 0.06) / 0.46))))
     }
     const tick = () => {
       if (near && !raf) raf = requestAnimationFrame(frame)
@@ -89,72 +89,89 @@ export function Dough() {
 
   return (
     <section className="dough" id="dough" aria-labelledby="dough-title">
-      <div className="wrap dough-intro">
-        <p className="caps">{d.kicker}</p>
-        <h2 id="dough-title" className="display">
-          {d.title}
-        </h2>
-        <p className="lede">{d.intro}</p>
+      <div className="dough-intro sheet sheet--paper">
+        <div className="wrap">
+          <p className="kicker">{d.kicker}</p>
+          <h2 id="dough-title" className="title paint">
+            {d.title}
+          </h2>
+          <p className="lede dough-lede">{d.intro}</p>
+        </div>
       </div>
 
       <div className="dough-track" ref={track}>
         <div className="dough-stage">
-          <div className="wrap dough-grid">
-            <ol className="dough-ticks" aria-hidden="true">
-              {d.steps.map((s, i) => (
-                <li key={s.short} className={`dough-tick dough-tick--${i}`}>
+          <div className="dough-glow" aria-hidden="true" />
+          <ol className="dough-ticks" aria-hidden="true">
+            {d.steps.map((s, i) => (
+              <li key={s.short} className={`dough-tick dough-tick--${i}`}>
+                <span className="dough-tick-bar">
                   <span />
-                  {s.short}
-                </li>
-              ))}
-            </ol>
-
-            <ol className="dough-steps">
-              {d.steps.map((s, i) => (
-                <li key={s.short} className={`dough-step dough-step--${i}`}>
-                  <p className="caps">{s.label}</p>
-                  <h3 className="display">{s.title}</h3>
-                  <p>{s.body}</p>
-                </li>
-              ))}
-            </ol>
-
-            <div className="dough-art" aria-hidden="true">
-              <p className="dough-clock">
-                <span className="dough-clock-n" ref={count}>
-                  {d.hours}
                 </span>
-                <span className="caps">hours</span>
-              </p>
-              <div className="dough-pizza">
-                <Photo name="pizza-round" alt="" sizes={shown(62, '400px')} />
-              </div>
-              <svg className="dough-svg" viewBox="0 0 600 330" focusable="false">
-                <line className="dough-bench" x1="96" x2="504" y1="305" y2="305" />
-                <g className="dough-flour">
-                  {FLOUR.map(([x, y, r], i) => (
-                    <circle key={i} cx={x} cy={y} r={r} />
-                  ))}
-                </g>
-                <g className="dough-blobs">
-                  <circle className="blob blob--l" cx="115" cy="205" r="100" />
-                  <circle className="blob blob--m" cx="300" cy="150" r="138" />
-                  <circle className="blob blob--r" cx="495" cy="220" r="85" />
-                  <rect className="blob blob--b" x="40" y="200" width="530" height="105" rx="22" />
-                </g>
-                <g className="dough-bubbles">
-                  {BUBBLES.map(([x, y, r], i) => (
-                    <circle key={i} cx={x} cy={y} r={r} style={{ '--b': i } as React.CSSProperties} />
-                  ))}
-                </g>
-                <use href="#nuvola-cloud" className="dough-cloud" x="0" y="2" width="600" height="313" />
-              </svg>
+                {s.short}
+              </li>
+            ))}
+          </ol>
+
+          <p className="dough-clock" aria-hidden="true">
+            <span className="dough-clock-n" ref={count}>
+              {d.hours}
+            </span>
+            <span className="dough-clock-unit">hours</span>
+          </p>
+
+          <div className="dough-art" aria-hidden="true">
+            <div className="dough-pizza">
+              <Photo name="pizza-round" alt="" sizes={shown(70, '440px')} />
+            </div>
+            <svg className="dough-ball" viewBox="0 0 400 260" focusable="false">
+              <defs>
+                <radialGradient id="dough-skin" cx="42%" cy="34%" r="70%">
+                  <stop offset="0" stopColor="#fffaf0" />
+                  <stop offset="0.55" stopColor="#f2e3c2" />
+                  <stop offset="1" stopColor="#d9bf8d" />
+                </radialGradient>
+                <radialGradient id="dough-shade" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stopColor="#5a4426" stopOpacity="0.32" />
+                  <stop offset="1" stopColor="#5a4426" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+              <ellipse className="dough-shadow" cx="200" cy="238" rx="150" ry="16" fill="url(#dough-shade)" />
+              <g className="dough-flour">
+                {FLOUR.map(([x, y, r], i) => (
+                  <circle key={i} cx={x} cy={y} r={r} />
+                ))}
+              </g>
+              <g className="dough-body">
+                <path d="M74 238C42 238 40 172 96 138C142 110 258 110 304 138C360 172 358 238 326 238Z" fill="url(#dough-skin)" />
+                <path className="dough-sheen" d="M122 152C146 132 176 124 206 124" />
+              </g>
+              <g className="dough-bubbles">
+                {BUBBLES.map(([x, y, r], i) => (
+                  <circle key={i} cx={x} cy={y} r={r} style={{ '--b': i } as React.CSSProperties} />
+                ))}
+              </g>
+            </svg>
+            <div className="dough-cloud">
+              <Cloud />
             </div>
           </div>
+
+          <ol className="dough-steps">
+            {d.steps.map((s, i) => (
+              <li key={s.short} className={`dough-step dough-step--${i}`}>
+                <p className="dough-step-n">
+                  {String(i + 1).padStart(2, '0')} · {s.label}
+                </p>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
 
-      <p className="wrap dough-source muted">
+      <p className="dough-source">
         <a href={d.source.url} target="_blank" rel="noopener">
           {d.source.label}
           <span className="sr-only"> (opens in a new tab)</span>

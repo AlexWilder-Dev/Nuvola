@@ -35,6 +35,38 @@
   --serif: 'Nuvola Serif', 'Nuvola Serif Fallback', Georgia, serif;
   --sans: 'Nuvola Sans', 'Nuvola Sans Fallback', system-ui, sans-serif;
 
+  /* the colour blocks (see Sheets): fascia white, the printed menu's watercolour blue,
+     the cloud's cobalt, the tomato of the mural pizza */
+  --f-paper: #f3f0e8;
+  --f-paper-ink: #15263a;
+  --f-paper-ink-2: #47576a;
+  --f-paper-head: #0d4a8b;
+  --f-paper-kicker: #2a6aa0;
+  --f-paper-line: rgb(21 38 58 / 0.16);
+  --f-paper-btn: #0d4a8b;
+  --f-paper-on-btn: #fff;
+  --f-soft: #d9e9f5;
+  --f-soft-ink: #10233a;
+  --f-soft-ink-2: #33475e;
+  --f-soft-head: #0d4a8b;
+  --f-soft-kicker: #1f5e96;
+  --f-soft-line: rgb(13 74 139 / 0.22);
+  --f-soft-btn: #0d4a8b;
+  --f-soft-on-btn: #fff;
+  --f-deep: #0d4a8b;
+  --f-deep-ink: #fff;
+  --f-deep-ink-2: rgb(255 255 255 / 0.84);
+  --f-deep-head: #fff;
+  --f-deep-kicker: #b9daf3;
+  --f-deep-line: rgb(255 255 255 / 0.26);
+  --f-deep-btn: #fff;
+  --f-deep-on-btn: #0d4a8b;
+  --f-deep-open: #a6ecbd;
+  --f-deep-cloud: #4a8fc4;
+  --f-hot: #bf3027;
+  --f-hot-ink: #fff;
+  --f-hot-kicker: #ffe0d6;
+
   --gutter: clamp(16px, 4vw, 40px);
   --max: 1240px;
   --radius: 6px;
@@ -360,6 +392,117 @@ main:focus {
   color: var(--heading, var(--cobalt));
 }
 
+/* ── Sheets ──
+   Every page is a run of solid colour blocks, each one a colour from the place itself
+   (the fascia, the printed menu, the oven, the bar), the way the printed menus are.
+   A sheet re-points the ink, headings and buttons, so whatever sits on it reads. */
+.sheet {
+  position: relative;
+  background: var(--sheet-bg);
+  color: var(--sheet-ink);
+  --ink: var(--sheet-ink);
+  --ink-2: var(--sheet-ink-2);
+  --heading: var(--sheet-head);
+  --blue: var(--sheet-kicker);
+  --line: var(--sheet-line);
+  --accent: var(--sheet-btn);
+  --on-accent: var(--sheet-on-btn);
+  --focus: var(--sheet-head);
+}
+
+.sheet--paper {
+  --sheet-bg: var(--f-paper);
+  --sheet-ink: var(--f-paper-ink);
+  --sheet-ink-2: var(--f-paper-ink-2);
+  --sheet-head: var(--f-paper-head);
+  --sheet-kicker: var(--f-paper-kicker);
+  --sheet-line: var(--f-paper-line);
+  --sheet-btn: var(--f-paper-btn);
+  --sheet-on-btn: var(--f-paper-on-btn);
+}
+
+.sheet--soft {
+  --sheet-bg: var(--f-soft);
+  --sheet-ink: var(--f-soft-ink);
+  --sheet-ink-2: var(--f-soft-ink-2);
+  --sheet-head: var(--f-soft-head);
+  --sheet-kicker: var(--f-soft-kicker);
+  --sheet-line: var(--f-soft-line);
+  --sheet-btn: var(--f-soft-btn);
+  --sheet-on-btn: var(--f-soft-on-btn);
+}
+
+.sheet--deep {
+  --sheet-bg: var(--f-deep);
+  --sheet-ink: var(--f-deep-ink);
+  --sheet-ink-2: var(--f-deep-ink-2);
+  --sheet-head: var(--f-deep-head);
+  --sheet-kicker: var(--f-deep-kicker);
+  --sheet-line: var(--f-deep-line);
+  --sheet-btn: var(--f-deep-btn);
+  --sheet-on-btn: var(--f-deep-on-btn);
+  --open: var(--f-deep-open);
+  --cloud-outline: var(--f-deep-ink);
+  --cloud-fill: var(--f-deep-cloud);
+}
+
+.sheet--hot {
+  --sheet-bg: var(--f-hot);
+  --sheet-ink: var(--f-hot-ink);
+  --sheet-ink-2: var(--f-hot-ink);
+  --sheet-head: var(--f-hot-ink);
+  --sheet-kicker: var(--f-hot-kicker);
+  --sheet-line: color-mix(in srgb, var(--f-hot-ink) 35%, transparent);
+  --sheet-btn: var(--f-hot-ink);
+  --sheet-on-btn: var(--f-hot);
+  --open: var(--f-hot-ink);
+}
+
+/* Sign-writing: a title set big, in capitals, the way NUVOLA is painted over the door. */
+.title {
+  font-family: var(--title-font, var(--serif));
+  font-stretch: var(--title-stretch, 56%);
+  font-weight: var(--title-weight, 860);
+  font-size: var(--title-size, clamp(3.4rem, 17vw, 10rem));
+  line-height: var(--title-leading, 0.84);
+  letter-spacing: var(--title-tracking, -0.01em);
+  text-transform: uppercase;
+  color: var(--heading, var(--cobalt));
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.kicker {
+  display: block;
+  margin-bottom: clamp(10px, 1.6vw, 18px);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+/* painted on, left to right, as it comes into view: a cover in the colour of the block
+   draws back off the words (a clip on the words themselves would hide them from the
+   observer that reveals them) */
+.js .paint {
+  position: relative;
+}
+
+.js .paint::after {
+  content: '';
+  position: absolute;
+  inset: -6% -3%;
+  background: var(--sheet-bg, var(--paper));
+  transform-origin: 100% 50%;
+  transition: transform 1.1s cubic-bezier(0.62, 0.02, 0.3, 1);
+  pointer-events: none;
+}
+
+.js .paint.is-in::after {
+  transform: scaleX(0);
+}
+
 .rule {
   border: 0;
   border-top: 1px solid var(--line);
@@ -386,6 +529,10 @@ main:focus {
   .js .prove {
     font-stretch: 72%;
     font-weight: 820;
+  }
+
+  .js .paint::after {
+    display: none;
   }
 }
 

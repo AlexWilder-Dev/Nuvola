@@ -5,7 +5,25 @@ import { ActionButton, StatusLine } from './parts'
 import { Photo } from './Photo'
 import { sitePath } from './sites'
 
-/** A door into one pizzeria: its own sign, a photo of the place, whether it's open, and what you can do there now. */
+/** The three things that set this pizzeria apart, read off the main site's board. */
+export function facts(v: Venue) {
+  const b = v.board
+  const out: string[] = []
+  if (b.order === true) out.push('Order from your phone')
+  if (typeof b.halfprice === 'string') out.push(`Half-price pizza ${b.halfprice.toLowerCase()}`)
+  if (b.unlimited === true) out.push('Unlimited pizza and drinks')
+  if (b.detroit === true) out.push('Detroit-style pizza')
+  if (b.bar === true && b.detroit === true) out.push('A bar for cocktails')
+  if (out.length < 3 && b.open === 'Every day') out.push('Open every day')
+  if (out.length < 3 && b.tables === true) out.push('Tables in the arcade')
+  return out.slice(0, 3)
+}
+
+/**
+ * A door into one pizzeria, as its shopfront: the sign over it in its own lettering,
+ * the window, then a block in that place's colour (Brixton's cobalt cloud, Croydon's
+ * black unit, Crystal Palace's green tiles) saying whether it's open and what you can do.
+ */
 export function Door({
   venue,
   usual,
@@ -29,11 +47,11 @@ export function Door({
       </div>
       <Photo name={venue.photos.door} className="door-photo" sizes={sizes} alt="" eager={eager} />
       <div className="door-body">
-        <p className="door-kind caps">
+        <p className="door-kind">
           {venue.tag}
           {usual && <span className="door-usual">Your usual</span>}
         </p>
-        <h2 className="door-name display">
+        <h2 className="door-name">
           <a href={href} className="door-link">
             <span className="sr-only">Nuvola </span>
             {words.join(' ')}
@@ -45,7 +63,11 @@ export function Door({
           </a>
         </h2>
         <StatusLine venue={venue} />
-        <p className="door-line">{venue.door}</p>
+        <ul className="door-facts">
+          {facts(venue).map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
         <div className="door-actions">
           {[venue.actions.primary, venue.actions.secondary].map((a, i) => (
             <ActionButton key={a.href} action={a} small short variant={i ? 'line' : 'solid'}>

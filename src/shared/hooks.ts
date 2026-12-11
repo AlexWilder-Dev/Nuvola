@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 /** Marks .rise and .prove elements as they come into view (see base.css). Scans again when `again` changes. */
 export function useReveal(again?: unknown) {
   useEffect(() => {
-    const els = [...document.querySelectorAll<HTMLElement>('.rise:not(.is-in), .prove:not(.is-in)')]
+    const els = [...document.querySelectorAll<HTMLElement>('.rise:not(.is-in), .prove:not(.is-in), .paint:not(.is-in)')]
     if (!('IntersectionObserver' in window)) {
       els.forEach((el) => el.classList.add('is-in'))
       return

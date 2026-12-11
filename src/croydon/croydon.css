@@ -40,35 +40,52 @@
   --display-leading: 0.98;
 
   color-scheme: dark;
+
+  /* the colour blocks: the black unit, the stall menu's bright blue, Boxpark navy */
+  --f-paper: #0b0c0f;
+  --f-paper-ink: #f1f3f6;
+  --f-paper-ink-2: #b4bcc8;
+  --f-paper-head: #fff;
+  --f-paper-kicker: #3db5f5;
+  --f-paper-line: rgb(241 243 246 / 0.2);
+  --f-paper-btn: #3db5f5;
+  --f-paper-on-btn: #04121d;
+  --f-soft: #3db5f5;
+  --f-soft-ink: #02101a;
+  --f-soft-ink-2: #08273d;
+  --f-soft-head: #000;
+  --f-soft-kicker: #04223a;
+  --f-soft-line: rgb(0 0 0 / 0.3);
+  --f-soft-btn: #000;
+  --f-soft-on-btn: #fff;
+  --f-deep: #0f1d45;
+  --f-deep-ink: #fff;
+  --f-deep-ink-2: rgb(255 255 255 / 0.84);
+  --f-deep-head: #fff;
+  --f-deep-kicker: #63c5f9;
+  --f-deep-line: rgb(255 255 255 / 0.24);
+  --f-deep-btn: #3db5f5;
+  --f-deep-on-btn: #04121d;
+  --f-deep-open: #4fd685;
+  --f-deep-cloud: #2a3a4c;
+  --title-font: var(--sans);
+  --title-stretch: 100%;
+  --title-weight: 900;
+  --title-tracking: -0.04em;
+  --title-leading: 0.88;
+  --quote-font: var(--sans);
+  --quote-stretch: 100%;
+  --quote-weight: 750;
+  --quote-tracking: -0.025em;
+  --hours-stretch: 100%;
 }
 
 .front-sign {
   border-bottom-color: #000;
 }
 
-.front-window {
-  box-shadow: 0 0 0 1px var(--line);
-}
-
-.panel--blue {
-  background: #3db5f5;
-  border-color: #3db5f5;
-  color: #04121d;
-  --accent: #04121d;
-  --on-accent: #fff;
-  --focus: #04121d;
-}
-
-.strip {
-  --focus: #04121d;
-}
-
 .footer {
   --foot: #000;
-}
-
-.others {
-  background: var(--paper-2);
 }
 
 /* the menu sheet: bright blue with black type and the navy ME / NU block */
@@ -124,4 +141,10 @@
 
 .menu-jumps a:hover {
   color: #3db5f5;
+}
+
+@media (min-width: 900px) {
+  .front-title {
+    --title-size: clamp(2.8rem, 5vw, 5.75rem);
+  }
 }
