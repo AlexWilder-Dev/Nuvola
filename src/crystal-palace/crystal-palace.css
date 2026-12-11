@@ -1,103 +1,31 @@
 /* Nuvola Crystal Palace: the cream fascia with navy Art Deco capitals, bottle-green
    tiles, the burgundy bar, and the cream-and-navy printed menus. */
 :root[data-site='crystal-palace'] {
-  --paper: #f4ecd9;
-  --paper-2: #eadfc5;
-  --card: #fbf6e8;
+  /* navy and burgundy on the cream of the printed menus */
+  --paper: #f3ead6;
+  --paper-2: #e8dcbf;
+  --card: #fdf8ec;
   --ink: #1b2440;
   --ink-2: #4a5270;
-  --sky: #27357e;
-  --blue: #27357e;
+  --heading: #27357e;
+  --blue: #6b1d2a;
   --cobalt: #27357e;
+  --sky: #27357e;
   --slate: #6f7bb3;
-  --tomato: #b5372a;
-  --line: rgb(27 36 64 / 0.2);
+  --line: rgb(27 36 64 / 0.24);
   --line-2: rgb(27 36 64 / 0.1);
   --accent: #27357e;
-  --heading: #27357e;
   --mark: #27357e;
   --cloud-outline: #27357e;
   --cloud-fill: #8d97c6;
-  --frame: #12382b;
-  --sign: #f8efd6;
+  --sign: transparent;
   --sign-word: #27357e;
-  --rail: #eadfc5;
-  --strip: #6b1d2a;
-  --on-strip: #f8efd6;
-  --strip-kicker: #f0c66b;
   --hero-focus: 50% 68%;
 
   /* the broad serif of the printed menus */
-  --display-stretch: 92%;
-  --display-weight: 800;
-  --display-tracking: -0.012em;
-  --display-leading: 1;
-
-  /* the colour blocks: the cream fascia, the printed menu, the navy lettering, the green tiles, the burgundy bar */
-  --f-paper: #f4ecd9;
-  --f-paper-ink: #1b2440;
-  --f-paper-ink-2: #4a5270;
-  --f-paper-head: #27357e;
-  --f-paper-kicker: #6b1d2a;
-  --f-paper-line: rgb(27 36 64 / 0.2);
-  --f-paper-btn: #27357e;
-  --f-paper-on-btn: #f8efd6;
-  --f-soft: #12382b;
-  --f-soft-ink: #f8efd6;
-  --f-soft-ink-2: rgb(248 239 214 / 0.86);
-  --f-soft-head: #f8efd6;
-  --f-soft-kicker: #f0c66b;
-  --f-soft-line: rgb(248 239 214 / 0.26);
-  --f-soft-btn: #f0c66b;
-  --f-soft-on-btn: #12382b;
-  --f-deep: #27357e;
-  --f-deep-ink: #f8efd6;
-  --f-deep-ink-2: rgb(248 239 214 / 0.86);
-  --f-deep-head: #f8efd6;
-  --f-deep-kicker: #f0c66b;
-  --f-deep-line: rgb(248 239 214 / 0.26);
-  --f-deep-btn: #f8efd6;
-  --f-deep-on-btn: #27357e;
-  --f-deep-open: #9be7b4;
-  --f-deep-cloud: #8d97c6;
-  --f-hot: #6b1d2a;
-  --f-hot-ink: #f8efd6;
-  --f-hot-kicker: #f0c66b;
-  /* the broad serif capitals of the printed menus */
-  --title-stretch: 88%;
-  --title-weight: 820;
-  --title-tracking: 0.005em;
-  --title-leading: 0.9;
-  --title-size: clamp(2.8rem, 12.6vw, 8.5rem);
-}
-
-/* the broad capitals take more room than the condensed ones elsewhere */
-.ticket-title {
-  --title-size: clamp(2.8rem, 12.6vw, 7.5rem);
-}
-
-.ticket--monday .ticket-title {
-  --title-size: clamp(3.4rem, 15vw, 10rem);
-}
-
-.front-title {
-  --title-size: clamp(2.6rem, 11.4vw, 6.25rem);
-}
-
-.strip-title {
-  --title-size: clamp(2rem, 8.6vw, 4rem);
-}
-
-/* the fascia: lit cream with a dark edge, between green tile piers */
-.front-sign {
-  border-block: 5px solid #12382b;
-  box-shadow: inset 0 -14px 20px -14px rgb(214 160 43 / 0.4);
-}
-
-.footer {
-  --foot: #12382b;
-  --on-foot: #f8efd6;
-  --cloud-fill: #2c5a48;
+  --display-stretch: 96%;
+  --display-weight: 640;
+  --display-tracking: 0;
 }
 
 .menu-page {
@@ -130,24 +58,4 @@
   font-size: 1.375rem;
   letter-spacing: 0.02em;
   color: #27357e;
-}
-
-@media (min-width: 900px) {
-  .room-text,
-  .visit-where,
-  .delivery-grid,
-  .strip-head,
-  .ticket-grid > div:first-child {
-    --title-size: clamp(2.6rem, 4.2vw, 5rem);
-  }
-}
-
-@media (min-width: 900px) {
-  .front-title {
-    --title-size: clamp(2.6rem, 4.6vw, 5.25rem);
-  }
-
-  .ticket .ticket-title {
-    --title-size: clamp(2.8rem, 5.4vw, 6.5rem);
-  }
 }

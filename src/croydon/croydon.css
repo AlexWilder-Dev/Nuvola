@@ -1,91 +1,38 @@
 /* Nuvola Croydon: the black Boxpark unit with its white sign, and the bright blue of the stall menu. */
 :root[data-site='croydon'] {
-  --paper: #0b0c0f;
-  --paper-2: #15171c;
-  --card: #15171c;
-  --ink: #f1f3f6;
-  --ink-2: #b4bcc8;
-  --sky: #3db5f5;
-  --blue: #63c5f9;
-  --cobalt: #3db5f5;
-  --slate: #2a3a4c;
-  --tomato-ink: #ff9a90;
-  --basil: #6fd193;
-  --gold: #f2b84b;
-  --line: rgb(241 243 246 / 0.2);
-  --line-2: rgb(241 243 246 / 0.1);
-  --accent: #3db5f5;
-  --on-accent: #04121d;
-  --heading: #f1f3f6;
-  --mark: #f1f3f6;
-  --cloud-outline: #f1f3f6;
-  --cloud-fill: #2a3a4c;
-  --frame: #000;
-  --open: #4fd685;
-  --focus: #3db5f5;
-  --bar: #000;
-  --sign: #000;
-  --sign-word: #fff;
-  --rail: #121419;
-  --strip: #3db5f5;
-  --on-strip: #04121d;
-  --strip-kicker: #04121d;
+  /* black ink on the bright blue of the stall menu */
+  --paper: #3db5f5;
+  --paper-2: #2fa6e6;
+  --card: #f4fbff;
+  --ink: #05121b;
+  --ink-2: #0b2b42;
+  --heading: #000;
+  --blue: #062a45;
+  --cobalt: #000;
+  --sky: #000;
+  --line: rgb(0 0 0 / 0.3);
+  --line-2: rgb(0 0 0 / 0.14);
+  --stamp: #000;
+  --open: #000;
+  --gold: #000;
+  --tomato-ink: #7a0d05;
+  --accent: #000;
+  --on-accent: #fff;
+  --mark: #000;
+  --cloud-outline: #000;
+  --cloud-fill: #0b4fa6;
+  --focus: #000;
+  --bar: #3db5f5;
+  --sign: transparent;
+  --sign-word: #000;
   --hero-focus: 50% 72%;
 
   /* the stall menu's heavy sans */
   --display-font: var(--sans);
   --display-stretch: 100%;
-  --display-weight: 850;
-  --display-tracking: -0.035em;
-  --display-leading: 0.98;
-
-  color-scheme: dark;
-
-  /* the colour blocks: the black unit, the stall menu's bright blue, Boxpark navy */
-  --f-paper: #0b0c0f;
-  --f-paper-ink: #f1f3f6;
-  --f-paper-ink-2: #b4bcc8;
-  --f-paper-head: #fff;
-  --f-paper-kicker: #3db5f5;
-  --f-paper-line: rgb(241 243 246 / 0.2);
-  --f-paper-btn: #3db5f5;
-  --f-paper-on-btn: #04121d;
-  --f-soft: #3db5f5;
-  --f-soft-ink: #02101a;
-  --f-soft-ink-2: #08273d;
-  --f-soft-head: #000;
-  --f-soft-kicker: #04223a;
-  --f-soft-line: rgb(0 0 0 / 0.3);
-  --f-soft-btn: #000;
-  --f-soft-on-btn: #fff;
-  --f-deep: #0f1d45;
-  --f-deep-ink: #fff;
-  --f-deep-ink-2: rgb(255 255 255 / 0.84);
-  --f-deep-head: #fff;
-  --f-deep-kicker: #63c5f9;
-  --f-deep-line: rgb(255 255 255 / 0.24);
-  --f-deep-btn: #3db5f5;
-  --f-deep-on-btn: #04121d;
-  --f-deep-open: #4fd685;
-  --f-deep-cloud: #2a3a4c;
-  --title-font: var(--sans);
-  --title-stretch: 100%;
-  --title-weight: 900;
-  --title-tracking: -0.04em;
-  --title-leading: 0.88;
-  --quote-font: var(--sans);
-  --quote-stretch: 100%;
-  --quote-weight: 750;
-  --quote-tracking: -0.025em;
-  --hours-stretch: 100%;
-}
-
-.front-sign {
-  border-bottom-color: #000;
-}
-
-.footer {
-  --foot: #000;
+  --display-weight: 800;
+  --display-tracking: -0.03em;
+  --display-leading: 1;
 }
 
 /* the menu sheet: bright blue with black type and the navy ME / NU block */
@@ -141,10 +88,4 @@
 
 .menu-jumps a:hover {
   color: #3db5f5;
-}
-
-@media (min-width: 900px) {
-  .front-title {
-    --title-size: clamp(2.8rem, 5vw, 5.75rem);
-  }
 }

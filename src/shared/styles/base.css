@@ -1,75 +1,46 @@
 /*
-  One palette, taken from Nuvola's own things:
-  - the white fascia and its painted sky-blue lettering at 4 Market Row
-  - the cobalt outline and slate fill of the cloud mural inside
-  - the tomato, basil and woodcut black of the pizza under that cloud
-  Each pizzeria's site re-tunes these in its own stylesheet.
+  Paper and ink. Each site is printed on its own menu paper in its own inks:
+  the main site and Brixton in the blues of the Market Row sign on warm white,
+  Croydon in black on the bright blue of its stall menu, Crystal Palace in navy
+  and burgundy on cream. Each pizzeria re-inks these in its own stylesheet.
 */
 :root {
-  --paper: #f3f0e8;
-  --paper-2: #e9e4d6;
-  --card: #fbfaf5;
-  --ink: #15263a;
-  --ink-2: #47576a;
-  --sky: #4a8fc4; /* the lettering: marks and large shapes only, too pale for small text */
-  --blue: #2a6aa0; /* the same blue, deep enough to read */
-  --cobalt: #0d4a8b;
+  --paper: #f6f2e9;
+  --paper-2: #ece6d8;
+  --card: #fffdf8;
+  --ink: #1c2733;
+  --ink-2: #55606c;
+  --heading: #1d4f8c; /* the second ink: headings, rules, buttons */
+  --blue: #2a5f99; /* small labels and links in the second ink */
+  --sky: #4a8fc4; /* the painted lettering: marks only, too pale for text */
+  --cobalt: #1d4f8c;
   --slate: #5b7fa3;
   --tomato: #c8372d;
   --tomato-ink: #b3261d;
   --basil: #1f6e3f;
-  --crust: #17140f;
-  --gold: #b9770e;
-  --line: rgb(21 38 58 / 0.16);
-  --line-2: rgb(21 38 58 / 0.08);
+  --gold: #a86a0c;
+  --line: rgb(28 39 51 / 0.22);
+  --line-2: rgb(28 39 51 / 0.1);
+  --stamp: #2a7340;
 
-  /* what buttons and marks are made of, re-pointed per site */
-  --accent: var(--cobalt);
-  --on-accent: #fff;
+  --accent: var(--heading);
+  --on-accent: var(--paper);
   --mark: var(--sky);
-  --cloud-outline: var(--cobalt);
-  --cloud-fill: var(--slate);
-  --frame: #fff;
-  --open: #1f6e3f;
+  --cloud-outline: #1d4f8c;
+  --cloud-fill: #5b7fa3;
+  --frame: var(--card);
+  --open: #2a7340;
 
   --serif: 'Nuvola Serif', 'Nuvola Serif Fallback', Georgia, serif;
   --sans: 'Nuvola Sans', 'Nuvola Sans Fallback', system-ui, sans-serif;
 
-  /* the colour blocks (see Sheets): fascia white, the printed menu's watercolour blue,
-     the cloud's cobalt, the tomato of the mural pizza */
-  --f-paper: #f3f0e8;
-  --f-paper-ink: #15263a;
-  --f-paper-ink-2: #47576a;
-  --f-paper-head: #0d4a8b;
-  --f-paper-kicker: #2a6aa0;
-  --f-paper-line: rgb(21 38 58 / 0.16);
-  --f-paper-btn: #0d4a8b;
-  --f-paper-on-btn: #fff;
-  --f-soft: #d9e9f5;
-  --f-soft-ink: #10233a;
-  --f-soft-ink-2: #33475e;
-  --f-soft-head: #0d4a8b;
-  --f-soft-kicker: #1f5e96;
-  --f-soft-line: rgb(13 74 139 / 0.22);
-  --f-soft-btn: #0d4a8b;
-  --f-soft-on-btn: #fff;
-  --f-deep: #0d4a8b;
-  --f-deep-ink: #fff;
-  --f-deep-ink-2: rgb(255 255 255 / 0.84);
-  --f-deep-head: #fff;
-  --f-deep-kicker: #b9daf3;
-  --f-deep-line: rgb(255 255 255 / 0.26);
-  --f-deep-btn: #fff;
-  --f-deep-on-btn: #0d4a8b;
-  --f-deep-open: #a6ecbd;
-  --f-deep-cloud: #4a8fc4;
-  --f-hot: #bf3027;
-  --f-hot-ink: #fff;
-  --f-hot-kicker: #ffe0d6;
+  /* a faint grain, so the page reads as paper rather than screen */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0 0.12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 
-  --gutter: clamp(16px, 4vw, 40px);
-  --max: 1240px;
-  --radius: 6px;
+  --gutter: clamp(18px, 5vw, 48px);
+  --max: 1120px;
+  --measure: 640px;
+  --radius: 2px;
   --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 
   color-scheme: light;
@@ -89,7 +60,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--grain) var(--paper);
   color: var(--ink);
   font-family: var(--sans);
   font-size: 1.0625rem;
@@ -203,10 +174,11 @@ main:focus {
    Crystal Palace in the broad serif of its own. */
 .display {
   font-family: var(--display-font, var(--serif));
-  font-stretch: var(--display-stretch, 58%);
-  font-weight: var(--display-weight, 780);
-  line-height: var(--display-leading, 0.96);
+  font-stretch: var(--display-stretch, 82%);
+  font-weight: var(--display-weight, 640);
+  line-height: var(--display-leading, 1.04);
   letter-spacing: var(--display-tracking, -0.005em);
+  color: var(--heading);
   text-wrap: balance;
 }
 
@@ -232,20 +204,6 @@ main:focus {
 .link {
   font-weight: 700;
   color: var(--blue);
-}
-
-/* A heading that proves: it starts tight and rises as it comes into view. */
-.js .prove {
-  font-stretch: 50%;
-  font-weight: 560;
-  transition:
-    font-stretch 1.4s var(--ease),
-    font-weight 1.4s var(--ease);
-}
-
-.js .prove.is-in {
-  font-stretch: 72%;
-  font-weight: 820;
 }
 
 /* ── Marks ── */
@@ -277,26 +235,24 @@ main:focus {
   flex: none;
 }
 
-/* ── Buttons ── */
+/* ── Buttons: a box of ink ── */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  min-height: 52px;
-  padding: 10px 18px;
-  border: 2px solid var(--accent);
+  min-height: 50px;
+  padding: 9px 16px;
+  border: 1.5px solid var(--accent);
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--on-accent);
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.15;
   text-decoration: none;
   cursor: pointer;
   transition:
-    transform 0.2s var(--ease),
-    box-shadow 0.2s var(--ease),
     background-color 0.2s,
     color 0.2s;
   -webkit-tap-highlight-color: transparent;
@@ -315,18 +271,13 @@ main:focus {
 }
 
 @media (hover: hover) {
-  .btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 0 -2px color-mix(in srgb, var(--accent) 35%, transparent);
-  }
-
   .btn:hover .icon {
     transform: translate(2px, -2px);
   }
-}
 
-.btn:active {
-  transform: translateY(0) scale(0.985);
+  .btn--line:hover {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+  }
 }
 
 .btn--line {
@@ -336,8 +287,8 @@ main:focus {
 
 .btn--small {
   min-height: 44px;
-  padding: 8px 14px;
-  font-size: 0.9688rem;
+  padding: 8px 13px;
+  font-size: 0.9375rem;
 }
 
 .btn--wide {
@@ -374,133 +325,51 @@ main:focus {
 
 /* ── Sections ── */
 .section {
-  padding-block: clamp(56px, 9vw, 112px);
+  padding-block: clamp(56px, 9vw, 104px);
 }
 
-.section-head {
-  display: grid;
-  gap: 12px;
-  margin-bottom: clamp(24px, 4vw, 44px);
-}
-
-.section-head .caps {
-  color: var(--blue);
-}
-
-.section-head h2 {
-  font-size: clamp(2.6rem, 9vw, 5.25rem);
-  color: var(--heading, var(--cobalt));
-}
-
-/* ── Sheets ──
-   Every page is a run of solid colour blocks, each one a colour from the place itself
-   (the fascia, the printed menu, the oven, the bar), the way the printed menus are.
-   A sheet re-points the ink, headings and buttons, so whatever sits on it reads. */
-.sheet {
-  position: relative;
-  background: var(--sheet-bg);
-  color: var(--sheet-ink);
-  --ink: var(--sheet-ink);
-  --ink-2: var(--sheet-ink-2);
-  --heading: var(--sheet-head);
-  --blue: var(--sheet-kicker);
-  --line: var(--sheet-line);
-  --accent: var(--sheet-btn);
-  --on-accent: var(--sheet-on-btn);
-  --focus: var(--sheet-head);
-}
-
-.sheet--paper {
-  --sheet-bg: var(--f-paper);
-  --sheet-ink: var(--f-paper-ink);
-  --sheet-ink-2: var(--f-paper-ink-2);
-  --sheet-head: var(--f-paper-head);
-  --sheet-kicker: var(--f-paper-kicker);
-  --sheet-line: var(--f-paper-line);
-  --sheet-btn: var(--f-paper-btn);
-  --sheet-on-btn: var(--f-paper-on-btn);
-}
-
-.sheet--soft {
-  --sheet-bg: var(--f-soft);
-  --sheet-ink: var(--f-soft-ink);
-  --sheet-ink-2: var(--f-soft-ink-2);
-  --sheet-head: var(--f-soft-head);
-  --sheet-kicker: var(--f-soft-kicker);
-  --sheet-line: var(--f-soft-line);
-  --sheet-btn: var(--f-soft-btn);
-  --sheet-on-btn: var(--f-soft-on-btn);
-}
-
-.sheet--deep {
-  --sheet-bg: var(--f-deep);
-  --sheet-ink: var(--f-deep-ink);
-  --sheet-ink-2: var(--f-deep-ink-2);
-  --sheet-head: var(--f-deep-head);
-  --sheet-kicker: var(--f-deep-kicker);
-  --sheet-line: var(--f-deep-line);
-  --sheet-btn: var(--f-deep-btn);
-  --sheet-on-btn: var(--f-deep-on-btn);
-  --open: var(--f-deep-open);
-  --cloud-outline: var(--f-deep-ink);
-  --cloud-fill: var(--f-deep-cloud);
-}
-
-.sheet--hot {
-  --sheet-bg: var(--f-hot);
-  --sheet-ink: var(--f-hot-ink);
-  --sheet-ink-2: var(--f-hot-ink);
-  --sheet-head: var(--f-hot-ink);
-  --sheet-kicker: var(--f-hot-kicker);
-  --sheet-line: color-mix(in srgb, var(--f-hot-ink) 35%, transparent);
-  --sheet-btn: var(--f-hot-ink);
-  --sheet-on-btn: var(--f-hot);
-  --open: var(--f-hot-ink);
-}
-
-/* Sign-writing: a title set big, in capitals, the way NUVOLA is painted over the door. */
-.title {
-  font-family: var(--title-font, var(--serif));
-  font-stretch: var(--title-stretch, 56%);
-  font-weight: var(--title-weight, 860);
-  font-size: var(--title-size, clamp(3.4rem, 17vw, 10rem));
-  line-height: var(--title-leading, 0.84);
-  letter-spacing: var(--title-tracking, -0.01em);
-  text-transform: uppercase;
-  color: var(--heading, var(--cobalt));
-  text-wrap: balance;
-  overflow-wrap: break-word;
-}
-
-.kicker {
-  display: block;
-  margin-bottom: clamp(10px, 1.6vw, 18px);
-  font-size: 0.8125rem;
-  font-weight: 800;
-  letter-spacing: 0.24em;
+/* the label of a section, set between two rules as on the printed menus: —— PIZZA —— */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(18px, 3vw, 28px);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--blue);
 }
 
-/* painted on, left to right, as it comes into view: a cover in the colour of the block
-   draws back off the words (a clip on the words themselves would hide them from the
-   observer that reveals them) */
-.js .paint {
-  position: relative;
-}
-
-.js .paint::after {
+.label::before,
+.label::after {
   content: '';
-  position: absolute;
-  inset: -6% -3%;
-  background: var(--sheet-bg, var(--paper));
-  transform-origin: 100% 50%;
-  transition: transform 1.1s cubic-bezier(0.62, 0.02, 0.3, 1);
-  pointer-events: none;
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
 
-.js .paint.is-in::after {
-  transform: scaleX(0);
+.section-title {
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-align: center;
+}
+
+.measure {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+
+/* A photo printed on the page: a white border and a little shadow, as if pasted in */
+.print {
+  padding: clamp(6px, 1vw, 10px);
+  background: var(--card);
+  box-shadow:
+    0 1px 2px rgb(40 30 10 / 0.12),
+    0 14px 30px -20px rgb(40 30 10 / 0.5);
+}
+
+.print .photo {
+  width: 100%;
 }
 
 .rule {
@@ -524,15 +393,6 @@ main:focus {
   .js .rise {
     opacity: 1;
     transform: none;
-  }
-
-  .js .prove {
-    font-stretch: 72%;
-    font-weight: 820;
-  }
-
-  .js .paint::after {
-    display: none;
   }
 }
 

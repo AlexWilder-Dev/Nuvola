@@ -14,7 +14,7 @@ export function Unlimited() {
     <div className="unlimited">
       <section className="wrap unlimited-top">
         <p className="caps">{v.name}</p>
-        <h1 className="unlimited-word display prove">Unlimited</h1>
+        <h1 className="unlimited-word display">Unlimited</h1>
         <p className="unlimited-sub display">pizza and drinks</p>
         <p className="unlimited-price">
           <strong>{u.price}</strong> · {u.length}

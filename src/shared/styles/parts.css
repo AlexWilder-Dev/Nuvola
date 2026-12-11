@@ -121,334 +121,233 @@
   mask: var(--friends) center / contain no-repeat;
 }
 
-/* ── A door into one pizzeria ──
-   A shopfront: its sign, its window, then a block in its own colour. The doors
-   keep their own colours on every site, and stand edge to edge like a street. */
+/* ── A pizzeria, listed on the printed page ── */
+.doors {
+  display: grid;
+  gap: clamp(40px, 6vw, 56px);
+}
+
 .door {
-  --door-sign: #fbfaf5;
-  --door-word: #4a8fc4;
-  --door-sub: #2a6aa0;
-  --door-bg: #0d4a8b;
-  --door-ink: #fff;
-  --door-kicker: #b9daf3;
-  --door-btn: #fff;
-  --door-on-btn: #0d4a8b;
-  --door-open: #a6ecbd;
-  position: relative;
   display: grid;
-  grid-template-columns: clamp(108px, 31vw, 150px) minmax(0, 1fr);
-  grid-template-areas: 'sign sign' 'photo body';
-  background: var(--door-bg);
-  color: var(--door-ink);
-  --ink: var(--door-ink);
-  --ink-2: var(--door-ink);
-  --accent: var(--door-btn);
-  --on-accent: var(--door-on-btn);
-  --open: var(--door-open);
-  --focus: var(--door-btn);
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.door--croydon {
-  --door-sign: #000;
-  --door-word: #fff;
-  --door-sub: #fff;
-  --door-bg: #0b0c0f;
-  --door-kicker: #3db5f5;
-  --door-btn: #3db5f5;
-  --door-on-btn: #04121d;
-  --door-open: #4fd685;
-}
-
-.door--crystal-palace {
-  --door-sign: #f6edd3;
-  --door-word: #27357e;
-  --door-sub: #27357e;
-  --door-bg: #12382b;
-  --door-ink: #f8efd6;
-  --door-kicker: #f0c66b;
-  --door-btn: #f8efd6;
-  --door-on-btn: #12382b;
-  --door-open: #9be7b4;
-}
-
-.door-sign {
-  grid-area: sign;
-  display: grid;
-  align-items: center;
-  min-height: calc(1em + 22px);
-  padding: 11px var(--gutter);
-  background: var(--door-sign);
-  font-size: 20px;
-  --sign-word: var(--door-word);
-  --sign-sub: var(--door-sub);
-}
-
-.door--crystal-palace .door-sign {
-  box-shadow: inset 0 -5px 0 #12382b;
-}
-
-.door-sign .shopsign {
-  justify-content: flex-start;
-}
-
-.door-sign .shopsign--brixton .shopsign-side,
-.door-sign .shopsign--crystal-palace .shopsign-side {
-  display: none;
-}
-
-.door-photo {
-  grid-area: photo;
-  height: 100%;
-  min-height: 168px;
-}
-
-.door-photo img {
-  transition: transform 1.2s var(--ease);
-}
-
-.door-body {
-  grid-area: body;
-  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
   align-content: start;
-  gap: 7px;
-  padding: 14px var(--gutter) 18px 16px;
 }
 
-.door-kind {
+.door-print {
+  display: block;
+}
+
+.door-print .photo {
+  aspect-ratio: 4 / 3;
+}
+
+.door-print img {
+  transition: transform 1s var(--ease);
+}
+
+@media (hover: hover) {
+  .door:hover .door-print img {
+    transform: scale(1.04);
+  }
+}
+
+.door-text {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+.door-area {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  font-size: 0.6875rem;
-  font-weight: 800;
+  font-size: 0.75rem;
+  font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--door-kicker);
+  color: var(--blue);
 }
 
 .door-usual {
-  padding: 2px 7px;
+  padding: 1px 7px;
+  border: 1px solid currentColor;
   border-radius: 99px;
-  background: var(--door-kicker);
-  color: var(--door-bg);
   letter-spacing: 0.08em;
 }
 
 .door-name {
-  font-family: var(--serif);
-  font-stretch: 56%;
-  font-weight: 860;
-  font-size: clamp(2.1rem, 10vw, 2.6rem);
-  line-height: 0.86;
-  letter-spacing: -0.005em;
-  text-transform: uppercase;
+  font-size: clamp(1.75rem, 6vw, 2.125rem);
 }
 
-.door--croydon .door-name {
-  font-family: var(--sans);
-  font-weight: 850;
-  font-size: clamp(1.75rem, 8.6vw, 2.25rem);
-  letter-spacing: -0.035em;
-}
-
-.door-link {
+.door-name a {
   text-decoration: none;
 }
 
-/* the arrow stays beside the last word of the name, however the name wraps */
-.door-last {
-  white-space: nowrap;
+.door-name a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
-.door-link .icon {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.5em;
-  margin-left: 0.14em;
-  vertical-align: 0.06em;
-  transition: transform 0.3s var(--ease);
+.door-address {
+  color: var(--ink-2);
 }
 
-/* the whole door is the link, with the buttons kept above it */
-.door-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.door .status {
-  font-size: 0.9375rem;
+.door .stamp {
+  margin-block: 8px 4px;
 }
 
 .door-facts {
-  display: none;
+  font-family: var(--serif);
+  font-stretch: 90%;
+  font-style: italic;
+  color: var(--ink-2);
 }
 
 .door-actions {
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 10px;
 }
 
-.door-long {
-  display: none;
+/* on the main site, each pizzeria is printed in its own inks */
+:root[data-site='hub'] .door--brixton {
+  --heading: #1d4f8c;
+  --blue: #2a5f99;
 }
 
-@media (hover: hover) {
-  .door:hover .door-photo img {
-    transform: scale(1.05);
-  }
-
-  .door:hover .door-link .icon {
-    transform: translateX(5px);
-  }
+:root[data-site='hub'] .door--croydon {
+  --heading: #0b0c0f;
+  --blue: #0b4fa6;
 }
 
-.doors {
-  display: grid;
+:root[data-site='hub'] .door--crystal-palace {
+  --heading: #27357e;
+  --blue: #6b1d2a;
 }
 
-/* wide: three shopfronts side by side, the height of the screen */
+.door {
+  --accent: var(--heading);
+}
+
 @media (min-width: 900px) {
   .doors {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3.4vw, 48px);
   }
 
   .doors--two {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .door {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    grid-template-areas: 'sign' 'photo' 'body';
-    min-height: min(92svh, 860px);
+/* ── Open now, inked on like a stamp ── */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 10px;
+  border: 2px solid var(--stamp);
+  border-radius: 3px;
+  color: var(--stamp);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  rotate: -1.5deg;
+}
+
+.stamp strong {
+  font-weight: 800;
+}
+
+.stamp.is-closed {
+  --stamp: var(--ink-2);
+  border-style: dashed;
+}
+
+.stamp .status-dot {
+  width: 0.6em;
+  height: 0.6em;
+  background: currentColor;
+}
+
+.js .stamp.is-open,
+.js .stamp.is-closed {
+  animation: stamp 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
   }
-
-  .door + .door {
-    box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.14);
-  }
-
-  .door-sign {
-    min-height: calc(1em + 40px);
-    padding: 20px clamp(20px, 2.4vw, 36px);
-    font-size: clamp(26px, 2.7vw, 40px);
-  }
-
-  .door-sign .shopsign {
-    justify-content: space-between;
-  }
-
-  .door-sign .shopsign--brixton .shopsign-side,
-  .door-sign .shopsign--crystal-palace .shopsign-side:last-child {
-    display: block;
-  }
-
-  .door-photo {
-    min-height: 0;
-  }
-
-  .door-body {
-    gap: 10px;
-    padding: clamp(22px, 2.4vw, 34px) clamp(20px, 2.4vw, 36px) clamp(26px, 2.8vw, 40px);
-  }
-
-  .door-kind {
-    font-size: 0.75rem;
-  }
-
-  .door-name {
-    font-size: clamp(3rem, 4.6vw, 4.5rem);
-  }
-
-  .door--croydon .door-name {
-    font-size: clamp(2.5rem, 3.8vw, 3.6rem);
-  }
-
-  .door .status {
-    font-size: 1.0625rem;
-  }
-
-  .door-facts {
-    display: grid;
-    gap: 4px;
-    margin-top: 4px;
-    font-size: 0.9688rem;
-  }
-
-  .door-facts li {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-  }
-
-  .door-facts li::before {
-    content: '';
-    flex: none;
-    width: 14px;
-    height: 2px;
-    transform: translateY(-4px);
-    background: var(--door-kicker);
-  }
-
-  .door-actions {
-    margin-top: 12px;
-  }
-
-  .door-short {
-    display: none;
-  }
-
-  .door-long {
-    display: inline;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* ── Hours ── */
+/* ── Hours, set like a price list ── */
 .hours-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue);
 }
 
 .hours-head .icon {
-  color: var(--blue);
+  display: none;
 }
 
 .hours table {
   width: 100%;
 }
 
+.hours tr {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 7px;
+}
+
 .hours th,
 .hours td {
-  padding: 9px 0;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
+  padding: 0;
   font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* the dots between day and hours */
+.hours tr::after {
+  content: '';
+  order: 1;
+  flex: 1;
+  border-bottom: 1.5px dotted var(--line);
+  transform: translateY(-4px);
 }
 
 .hours td {
-  text-align: right;
+  order: 2;
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 
 .hours tr.is-today th,
 .hours tr.is-today td {
   font-weight: 800;
+  color: var(--heading);
 }
 
 .hours-today {
-  color: var(--blue);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .hours-changes {
@@ -456,21 +355,21 @@
 }
 
 .hours-changes .caps {
-  color: var(--tomato-ink);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+  color: var(--blue);
 }
 
 .hours-changes li {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.9688rem;
+  padding-block: 6px;
+  border-top: 1px solid var(--line-2);
+  font-size: 0.9375rem;
 }
 
 .hours-note {
-  margin-top: 10px;
+  margin-top: 14px;
   font-size: 0.875rem;
 }
 
@@ -501,18 +400,12 @@
   opacity: 0.8;
 }
 
-/* ── Footer ── */
+/* ── Footer: the colophon at the foot of the menu ── */
 .footer {
-  --foot: var(--cobalt);
-  --on-foot: #fff;
-  --focus: #fff;
-  --open: #9be7b4;
-  --ink-2: rgb(255 255 255 / 0.82);
-  --cloud-outline: #fff;
-  --cloud-fill: var(--slate);
-  padding: clamp(48px, 7vw, 80px) 0 28px;
-  background: var(--foot);
-  color: var(--on-foot);
+  --open: var(--stamp);
+  padding: clamp(48px, 8vw, 88px) 0 calc(28px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  font-size: 0.9375rem;
 }
 
 .footer a {
@@ -527,16 +420,18 @@
 .footer-brand {
   display: grid;
   justify-items: start;
-  gap: 12px;
+  gap: 10px;
   width: fit-content;
+  color: var(--sky);
   text-decoration: none;
 }
 
 .footer-brand .wordmark {
-  width: 190px;
+  width: 150px;
 }
 
 .footer-brand .caps {
+  color: var(--blue);
   letter-spacing: 0.34em;
 }
 
@@ -562,24 +457,28 @@
   height: auto;
 }
 
+.footer-brand .mural {
+  width: 72px;
+}
+
 .footer-venues {
   display: grid;
-  gap: 28px;
+  gap: 26px;
 }
 
 .footer-venues li {
   display: grid;
-  gap: 3px;
+  gap: 2px;
   align-content: start;
-  font-size: 0.9688rem;
 }
 
 .footer-venue {
   font-family: var(--serif);
-  font-stretch: 62%;
-  font-weight: 760;
-  font-size: 1.75rem;
-  line-height: 1.05;
+  font-stretch: 86%;
+  font-weight: 640;
+  font-size: 1.375rem;
+  line-height: 1.1;
+  color: var(--heading);
   text-decoration: none;
 }
 
@@ -588,8 +487,8 @@
 }
 
 .footer .status {
-  font-size: 0.9375rem;
-  margin-top: 2px;
+  margin-top: 4px;
+  font-size: 0.875rem;
 }
 
 .footer-links {
@@ -608,10 +507,11 @@
 
 .footer-contact .caps {
   margin-bottom: 4px;
+  color: var(--blue);
 }
 
 .muted-on {
-  opacity: 0.8;
+  color: var(--ink-2);
 }
 
 .footer-base {
@@ -621,18 +521,16 @@
   gap: 8px 28px;
   margin-top: 44px;
   padding-top: 18px;
-  border-top: 1px solid rgb(255 255 255 / 0.28);
-  font-size: 0.875rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+  color: var(--ink-2);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 700px) {
   .footer-top {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: 1fr auto;
+    align-items: end;
     gap: 56px;
-  }
-
-  .footer-venues {
-    grid-template-columns: repeat(3, 1fr);
   }
 }
 

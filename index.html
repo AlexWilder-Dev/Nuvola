@@ -13,8 +13,6 @@
     <script>
       // the page is drawn before any script runs; this only marks that the site's script can run here
       if ('noModule' in HTMLScriptElement.prototype) document.documentElement.classList.add('js')
-      // the dough sequence plays as you scroll where the browser can do it and motion is welcome
-      if (Element.prototype.getAnimations && matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('seq')
       // links to the earlier one-page demo (#/brixton, #/croydon) open that pizzeria's own site
       ;(function () {
         var m = location.hash.match(/^#\/(brixton|croydon)\b/)

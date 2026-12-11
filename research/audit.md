@@ -43,7 +43,7 @@ The first demo (October 2026) was a single page that switched between Brixton an
 | Lighthouse accessibility 97 | 100 on every page |
 | Photos without width and height | Every photo carries its size, so nothing moves as it loads (layout shift 0) |
 | The pizza sheet did not hold keyboard focus | A dialog that takes focus, keeps it, closes on Escape and returns focus to the pizza you opened |
-| Motion ignored "reduce motion" in places | With reduced motion the dough sequence becomes four still steps and nothing slides or scales |
+| Motion ignored "reduce motion" in places | Motion is kept to the sign painting on, the open stamp and the drifting cloud, and all of it stops with reduced motion |
 
 ### Speed (Lighthouse, phone, simulated slow 4G)
 

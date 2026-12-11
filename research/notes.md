@@ -92,7 +92,7 @@ From **nuvolapizza.co.uk**:
 - `site-02-new`: a pizza on a table in the Boxpark hall. *Croydon first screen.*
 - `site-chef-fatjon`: Fatjon stretching dough by the oven. *"Who makes it" on the main site.*
 
-From **Nuvola's Just Eat listings** (their own dish photos, shot from above on a pale table): twelve pizzas, fries, arancini, fried mozzarella, fried artichoke, olives, garlic breads, burrata, salads, tiramisu, pizza sorriso. *The pizza rail on each pizzeria's page and the small photos on the menus, only ever beside the dish each one shows. Where Crystal Palace or Croydon sells the same pizza under the same name, the same photo is used; dishes without a photo have none.*
+From **Nuvola's Just Eat listings** (their own dish photos, shot from above on a pale table): twelve pizzas, fries, arancini, fried mozzarella, fried artichoke, olives, garlic breads, burrata, salads, tiramisu, pizza sorriso. *The round photos beside the pizzas on each pizzeria's page and on the menus, only ever beside the dish each one shows. Where Crystal Palace or Croydon sells the same pizza under the same name, the same photo is used; dishes without a photo have none.*
 
 From **Nuvola's Google Business profiles** (posted by the owner):
 - `google-owner-crystal-palace-oven-margherita`: a margherita on the pass in front of the cobalt-blue oven at Church Road. *Crystal Palace first screen, door and link preview. It is the only photo of Crystal Palace that Nuvola has published, so "A whole restaurant" uses the drawing from their menus instead of photos of the room.*
@@ -105,7 +105,8 @@ From **Nuvola's Google Business profiles** (posted by the owner):
 - **Colour from each place.** Brixton: fascia white `#f3f0e8`, painted sky blue, the mural's cobalt and slate, tomato for offers. Croydon: the black unit and the bright blue of its printed menu. Crystal Palace: the cream fascia, navy capitals, bottle-green tiles and the burgundy of the bar.
 - **Type.** Roboto Serif, condensed towards the Market Row lettering, for headings; Figtree for text; spaced capitals echo "BIGA PIZZA".
 - **Menus as menus.** Each menu page is set out like that pizzeria's printed sheet, in real text, with section links, prices, dietary marks exactly as printed, and where the prices came from.
-- **Two signature pieces.** The dough sequence on the main site (the biga proves, swells into the cloud from the mural and lands on a real Nuvola pizza as you scroll), and the pizza rail on each pizzeria's page, where any pizza opens on its own plate with its description and price.
+- **Printed, not built.** Every page is set like their printed menus: one sheet of paper in two inks, the sign as letterhead, section labels between rules, prices on dotted leaders, offers as coupons, photos pasted in with a white border. Each site uses its own menu's paper: warm white with blue for Brixton, the bright blue of the stall menu with black for Croydon, cream with navy and burgundy for Crystal Palace.
+- **Quiet on purpose.** One loud thing per page, the sign; everything else is calm type and space. Motion is small: the sign painting on, an open-now stamp, the cloud drifting. Any pizza opens on its own plate with its description and price.
 - **First screen on a phone:** which Nuvola, open or not right now (worked out in London time from the hours in `content/`), and the two things you can do there. A bar with the same two actions stays at the thumb.
 
 ## What the owners most want from this

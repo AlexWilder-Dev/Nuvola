@@ -1,6 +1,4 @@
-import { Sign } from './Brand'
 import type { Venue } from './content'
-import { Arrow } from './Icons'
 import { ActionButton, StatusLine } from './parts'
 import { Photo } from './Photo'
 import { sitePath } from './sites'
@@ -13,67 +11,58 @@ export function facts(v: Venue) {
   if (typeof b.halfprice === 'string') out.push(`Half-price pizza ${b.halfprice.toLowerCase()}`)
   if (b.unlimited === true) out.push('Unlimited pizza and drinks')
   if (b.detroit === true) out.push('Detroit-style pizza')
-  if (b.bar === true && b.detroit === true) out.push('A bar for cocktails')
+  if (b.bar === true && b.detroit === true) out.push('Cocktail bar')
   if (out.length < 3 && b.open === 'Every day') out.push('Open every day')
-  if (out.length < 3 && b.tables === true) out.push('Tables in the arcade')
   return out.slice(0, 3)
 }
 
+/** Whether it's open, inked on like a stamp. */
+export function Stamp({ venue }: { venue: Venue }) {
+  return <StatusLine venue={venue} className="stamp" />
+}
+
 /**
- * A door into one pizzeria, as its shopfront: the sign over it in its own lettering,
- * the window, then a block in that place's colour (Brixton's cobalt cloud, Croydon's
- * black unit, Crystal Palace's green tiles) saying whether it's open and what you can do.
+ * One pizzeria, as a listing on the printed page: a photo pasted in, its name,
+ * where it is, whether it's open, what's special there, and the two things to do.
  */
 export function Door({
   venue,
   usual,
-  index = 0,
   sizes,
   eager,
+  level = 3,
 }: {
   venue: Venue
   usual?: boolean
-  index?: number
   sizes: string
   eager?: boolean
+  level?: 2 | 3
 }) {
   const href = sitePath(venue.id)
-  const words = venue.short.split(' ')
-  const last = words.pop()
+  const H = level === 2 ? 'h2' : 'h3'
   return (
-    <article className={`door door--${venue.id} rise`} style={{ '--i': index } as React.CSSProperties}>
-      <div className="door-sign">
-        <Sign id={venue.id} />
-      </div>
-      <Photo name={venue.photos.door} className="door-photo" sizes={sizes} alt="" eager={eager} />
-      <div className="door-body">
-        <p className="door-kind">
+    <article className={`door door--${venue.id}`}>
+      <a className="door-print print" href={href} tabIndex={-1} aria-hidden="true">
+        <Photo name={venue.photos.door} sizes={sizes} alt="" eager={eager} />
+      </a>
+      <div className="door-text">
+        <p className="door-area">
           {venue.tag}
           {usual && <span className="door-usual">Your usual</span>}
         </p>
-        <h2 className="door-name">
-          <a href={href} className="door-link">
+        <H className="door-name display">
+          <a href={href}>
             <span className="sr-only">Nuvola </span>
-            {words.join(' ')}
-            {words.length ? ' ' : ''}
-            <span className="door-last">
-              {last}
-              <Arrow />
-            </span>
+            {venue.name}
           </a>
-        </h2>
-        <StatusLine venue={venue} />
-        <ul className="door-facts">
-          {facts(venue).map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
+        </H>
+        <p className="door-address">{venue.address.line}</p>
+        <Stamp venue={venue} />
+        <p className="door-facts">{facts(venue).join(' · ')}</p>
         <div className="door-actions">
           {[venue.actions.primary, venue.actions.secondary].map((a, i) => (
-            <ActionButton key={a.href} action={a} small short variant={i ? 'line' : 'solid'}>
-              {/* a phone has room for the short word; wider screens say it in full */}
-              <span className="door-short">{a.short}</span>
-              <span className="door-long">{a.label}</span>
+            <ActionButton key={a.href} action={a} small variant={i ? 'line' : 'solid'}>
+              {a.label}
               <span className="sr-only"> at Nuvola {venue.short}</span>
             </ActionButton>
           ))}
